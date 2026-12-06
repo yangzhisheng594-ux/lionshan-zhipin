@@ -1,0 +1,31 @@
+{
+  "description": "狮山直聘 · 华中农业大学校招平台（学生端）",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "appid": "wxe28eaafbbc6fa691",
+  "projectname": "lionshan-zhipin",
+  "libVersion": "3.6.2",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "compileHotReLoad": true,
+    "coverView": true,
+    "checkInvalidKey": true,
+    "nodeModules": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "condition": {}
+}

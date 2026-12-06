@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "企业工作台",
+  "usingComponents": {
+    "swipe-cell": "/components/swipe-cell/index"
+  }
+}

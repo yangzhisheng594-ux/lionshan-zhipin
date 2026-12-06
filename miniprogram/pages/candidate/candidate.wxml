@@ -1,0 +1,51 @@
+<view class="page page-enter">
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+  <view wx:elif="{{error}}" class="state-err" bindtap="retry">{{error}} · 点击重试</view>
+
+  <block wx:elif="{{cand}}">
+
+    <view class="head card-data">
+      <view class="head-row">
+        <view class="av">{{cand.studentName}}</view>
+        <view class="head-main">
+          <view class="name">{{cand.studentName}}</view>
+          <view class="meta">{{cand.college}} · {{cand.major}} · {{cand.gradYear}}</view>
+        </view>
+        <view class="st {{statusKey}}">{{statusText}}</view>
+      </view>
+
+      <view class="kv">
+        <text class="k">投递岗位</text>
+        <text class="v">{{cand.jobTitle}}</text>
+      </view>
+      <view class="kv">
+        <text class="k">投递时间</text>
+        <text class="v">{{time}}</text>
+      </view>
+    </view>
+
+    <!-- 信息卡（本屏唯一）：投递快照 -->
+    <view class="card-info">
+      <view class="section-title">投递快照</view>
+      <view wx:if="{{snap.length === 0}}" class="snap-empty">该同学未填简历详情</view>
+      <view wx:else>
+        <view wx:for="{{snap}}" wx:key="label" class="kv">
+          <text class="k">{{item.label}}</text>
+          <text class="v">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+
+    <view class="bottom-bar">
+      <view class="bb-btn" data-s="viewed" bindtap="mark">已查看</view>
+      <view class="bb-btn bb-btn-main" data-s="interview" bindtap="mark">邀面试</view>
+      <view class="bb-btn" data-s="rejected" bindtap="mark">不合适</view>
+      <view class="bb-btn" data-s="hired" bindtap="mark">已录用</view>
+    </view>
+
+  </block>
+
+</view>

@@ -1,0 +1,71 @@
+<view class="page page-enter" wx:if="{{iv}}">
+
+  <!-- 数据卡 -->
+  <view class="hero card-data">
+    <view class="hero-av">{{iv.avatar}}</view>
+    <view class="hero-name">{{iv.name}}</view>
+    <view class="hero-title">{{iv.title}}</view>
+    <view class="hero-company" bindtap="goCompany">
+      <text class="hc-dot">{{company.short}}</text>
+      <text>{{company.name}} ›</text>
+    </view>
+    <view class="hero-stat">
+      主页被 <text class="hs-num">{{iv.views}}</text> 名华农同学看过 · 从业 {{iv.years}} 年
+    </view>
+  </view>
+
+  <view class="card edu-card">
+    <view class="row">
+      <text class="edu-label">教育背景</text>
+      <text class="edu-val">{{iv.school}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="row">
+      <text class="edu-label">常驻城市</text>
+      <text class="edu-val">{{iv.city}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">关于我</view>
+    <view class="bio">{{iv.bio}}</view>
+    <view class="tags">
+      <text wx:for="{{iv.tags}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 信息卡（本屏唯一）：我会怎么看你 -->
+  <view class="card-info">
+    <view class="section-title">我会怎么看你</view>
+    <view class="prefer-text">{{iv.prefer}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">可预约时段</view>
+    <view wx:for="{{iv.slots}}" wx:key="*this" class="slot">
+      <text class="slot-dot"></text>
+      <text class="slot-text">{{item}}</text>
+    </view>
+    <view class="btn-primary book-btn {{booked ? 'btn-disabled' : ''}}" bindtap="onBook">
+      {{booked ? '已预约，等待确认' : '预约 30 分钟面聊'}}
+    </view>
+    <view class="book-tip">预约后面试官会收到提醒，通常在 24 小时内确认</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">TA 负责的岗位</view>
+    <view wx:for="{{jobs}}" wx:key="id" class="jb" data-id="{{item.id}}" bindtap="goJob">
+      <view class="jb-main">
+        <view class="jb-title">{{item.title}}</view>
+        <view class="jb-meta">{{item.city}} · {{item.degree}} · {{item.type}}</view>
+      </view>
+      <view class="jb-right">
+        <view class="jb-salary">{{item.salaryMain}}</view>
+        <view class="jb-apply">{{item.stats.apply}} 人投递</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot">面试官身份已由平台核验 · 信息由企业提供</view>
+
+</view>

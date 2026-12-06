@@ -1,0 +1,27 @@
+<view class="page page-enter">
+  <view class="head card-data">
+    <view class="head-t">认领企业主页</view>
+    <view class="head-s">校方名单里的企业主页默认是未认领状态。用信用代码 + 联系人手机号认领后，才能发布岗位、查看候选人。</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="label req">信用代码</text>
+      <input class="input" placeholder="18 位统一社会信用代码" placeholder-class="ph"
+             value="{{creditCode}}" data-key="creditCode" bindinput="onInput" maxlength="18" />
+    </view>
+    <view class="field">
+      <text class="label req">联系人手机</text>
+      <input class="input" type="number" placeholder="校方名单里预留的手机号" placeholder-class="ph"
+             value="{{phone}}" data-key="phone" bindinput="onInput" maxlength="11" />
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="err">{{error}}</view>
+
+  <view class="submit {{submitting ? 'submit-dis' : ''}}" bindtap="onSubmit">
+    {{submitting ? '核验中…' : '提交认领'}}
+  </view>
+
+  <view class="tip">信息不匹配？找管理员（微信同号）手动核对后开通。</view>
+</view>

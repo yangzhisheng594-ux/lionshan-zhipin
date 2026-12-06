@@ -1,0 +1,143 @@
+<view class="page page-enter">
+
+  <view class="intro card-data">
+    <view class="intro-t">完成学籍认证后才能发布简历并投递岗位</view>
+    <view class="intro-s">平台一侧不做实时对接，按 10% 比例人工抽检；通过后即可正常使用</view>
+  </view>
+
+  <!-- 通过：只显示成功卡 -->
+  <view wx:if="{{status === 'passed'}}" class="state-card">
+    <view class="state-ico">✓</view>
+    <view class="state-t">已通过认证</view>
+    <view class="state-s">你可以正常投递岗位了</view>
+  </view>
+
+  <!-- 待审：只显示状态卡 + 修改资料 -->
+  <view wx:elif="{{status === 'pending' && !editing}}" class="state-card">
+    <view class="state-t">资料已提交，等待核验</view>
+    <view class="state-s">通常 1 个工作日内完成，结果会推送到「消息」</view>
+    <view class="state-link" bindtap="editAgain">修改资料</view>
+  </view>
+
+  <!-- 未通过：失败卡 + 重新提交 -->
+  <view wx:elif="{{status === 'rejected' && !editing}}" class="state-card">
+    <view class="state-t">认证未通过</view>
+    <view class="state-s">常见原因是学号与学院不匹配、验证码过期或照片信息不全，请核对后重新提交。</view>
+    <view class="btn-primary state-btn" bindtap="editAgain">重新提交</view>
+  </view>
+
+  <!-- 未认证 / 修改资料：表单 -->
+  <block wx:else>
+
+    <view class="seg">
+      <view class="seg-item {{channel === 'xuexin' ? 'seg-on' : ''}}" data-c="xuexin" bindtap="switchChannel">
+        学信网验证码
+      </view>
+      <view class="seg-item {{channel === 'campus' ? 'seg-on' : ''}}" data-c="campus" bindtap="switchChannel">
+        校园卡照片
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="field {{errors.realName ? 'field-err' : ''}}">
+        <view class="field-row {{focusKey === 'realName' ? 'field-focus' : ''}}">
+          <text class="label req">姓名</text>
+          <input class="input" placeholder="与学籍一致" placeholder-class="ph"
+                 value="{{form.realName}}" data-key="realName" bindinput="onInput"
+                 bindfocus="onFocus" bindblur="onBlur" />
+        </view>
+        <view wx:if="{{errors.realName}}" class="err-line">! {{errors.realName}}</view>
+      </view>
+
+      <view class="field {{errors.studentNo ? 'field-err' : ''}}">
+        <view class="field-row {{focusKey === 'studentNo' ? 'field-focus' : ''}}">
+          <text class="label req">学号</text>
+          <input class="input" type="number" placeholder="如 2024308210717" placeholder-class="ph"
+                 value="{{form.studentNo}}" data-key="studentNo" bindinput="onInput"
+                 bindfocus="onFocus" bindblur="onBlur" />
+        </view>
+        <view wx:if="{{errors.studentNo}}" class="err-line">! {{errors.studentNo}}</view>
+      </view>
+
+      <view class="field {{errors.college ? 'field-err' : ''}}">
+        <picker mode="selector" range="{{colleges}}" value="{{collegeIndex}}" bindchange="onCollege">
+          <view class="field-row">
+            <text class="label req">学院</text>
+            <view class="picker {{collegeIndex < 0 ? 'picker-ph' : ''}}">
+              {{collegeIndex < 0 ? '请选择' : colleges[collegeIndex]}}
+            </view>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+        <view wx:if="{{errors.college}}" class="err-line">! {{errors.college}}</view>
+      </view>
+
+      <picker mode="selector" range="{{['本科','硕士','博士']}}" bindchange="onDegree">
+        <view class="field">
+          <view class="field-row">
+            <text class="label">学历</text>
+            <view class="picker">{{form.degree}}</view>
+            <text class="arrow">›</text>
+          </view>
+        </view>
+      </picker>
+
+      <picker mode="selector" range="{{['2028届','2027届','2026届']}}" bindchange="onGradYear">
+        <view class="field">
+          <view class="field-row">
+            <text class="label">届别</text>
+            <view class="picker">{{form.gradYear}}</view>
+            <text class="arrow">›</text>
+          </view>
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{channel === 'xuexin'}}" class="card">
+      <view class="section-title">学信网在线验证码</view>
+      <view class="sec-d">
+        登录学信档案 → 在线验证报告 → 申请《教育部学籍在线验证报告》，把报告右上角的 12 位验证码填进来。
+      </view>
+      <view class="field {{errors.verifyCode ? 'field-err' : ''}}">
+        <view class="field-row {{focusKey === 'verifyCode' ? 'field-focus' : ''}}">
+          <text class="label req">验证码</text>
+          <input class="input" placeholder="12 位字母数字" placeholder-class="ph"
+                 value="{{form.verifyCode}}" data-key="verifyCode" bindinput="onInput"
+                 bindfocus="onFocus" bindblur="onBlur" />
+        </view>
+        <view wx:if="{{errors.verifyCode}}" class="err-line">! {{errors.verifyCode}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{channel === 'campus'}}" class="card">
+      <view class="section-title">上传校园卡或学生证</view>
+      <view class="sec-d">需能看清姓名、学号、学院三项；照片仅用于人工核验，不对外展示。</view>
+      <view class="field {{errors.proof ? 'field-err' : ''}}">
+        <view class="field-row field-row-block">
+          <text class="label req">照片</text>
+          <view class="proof-wrap">
+            <view wx:if="{{proofPreview}}" class="proof" bindtap="onPreview">
+              <image class="proof-img" src="{{proofPreview}}" mode="aspectFill"></image>
+              <text class="proof-re">重新上传</text>
+            </view>
+            <view wx:else class="upload" bindtap="uploadProof">
+              <text class="upload-plus">+</text>
+              <text class="upload-t">点击上传照片</text>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{errors.proof}}" class="err-line">! {{errors.proof}}</view>
+      </view>
+    </view>
+
+    <view class="submit {{submitting ? 'submit-dis' : ''}}" bindtap="onSubmit">
+      {{submitting ? '提交中…' : '提交认证'}}
+    </view>
+
+    <view class="foot">
+      提交即表示同意平台为核验学籍处理上述信息；核验完成后照片 30 天内删除。
+    </view>
+
+  </block>
+
+</view>

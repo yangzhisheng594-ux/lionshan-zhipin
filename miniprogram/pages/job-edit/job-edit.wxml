@@ -1,0 +1,94 @@
+<view class="page page-enter">
+
+  <view class="card">
+    <view class="field">
+      <text class="label req">岗位名称</text>
+      <input class="input" placeholder="如 养殖生产管理培训生" placeholder-class="ph"
+             value="{{form.title}}" data-key="title" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">薪资</text>
+      <input class="input" placeholder="如 9-13K · 14薪" placeholder-class="ph"
+             value="{{form.salary}}" data-key="salary" bindinput="onInput" />
+    </view>
+
+    <picker mode="selector" range="{{cities}}" bindchange="onPick" data-key="city" data-list="cities">
+      <view class="field">
+        <text class="label">工作地点</text>
+        <view class="picker">{{form.city}}</view>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{degrees}}" bindchange="onPick" data-key="degree" data-list="degrees">
+      <view class="field">
+        <text class="label">学历要求</text>
+        <view class="picker">{{form.degree}}</view>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{grads}}" bindchange="onPick" data-key="gradYear" data-list="grads">
+      <view class="field">
+        <text class="label">届别</text>
+        <view class="picker">{{form.gradYear}}</view>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{cats}}" bindchange="onPick" data-key="category" data-list="cats">
+      <view class="field">
+        <text class="label">职位类别</text>
+        <view class="picker">{{form.category}}</view>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{types}}" bindchange="onPick" data-key="type" data-list="types">
+      <view class="field">
+        <text class="label">招聘类型</text>
+        <view class="picker">{{form.type}}</view>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+
+    <view class="field">
+      <text class="label">招聘人数</text>
+      <input class="input" type="number" placeholder="如 20" placeholder-class="ph"
+             value="{{form.headcount}}" data-key="headcount" bindinput="onInput" />
+    </view>
+
+    <view class="field field-last">
+      <text class="label">HR 邮箱</text>
+      <input class="input" placeholder="选填，填了投递会同步抄送" placeholder-class="ph"
+             value="{{form.hrEmail}}" data-key="hrEmail" bindinput="onInput" />
+    </view>
+  </view>
+
+  <view class="card card-block">
+    <view class="label-lg req">岗位职责</view>
+    <view class="hint">每行一条，学生端会按条展示</view>
+    <textarea class="area" placeholder="负责场区生产计划执行…" placeholder-class="ph"
+              value="{{form.duty}}" data-key="duty" bindinput="onInput" maxlength="1000"></textarea>
+  </view>
+
+  <view class="card card-block">
+    <view class="label-lg">任职要求</view>
+    <view class="hint">每行一条，写清楚专业、经验、硬性条件</view>
+    <textarea class="area" placeholder="动物科学、动物医学等相关专业…" placeholder-class="ph"
+              value="{{form.req}}" data-key="req" bindinput="onInput" maxlength="1000"></textarea>
+  </view>
+
+  <view class="card card-block">
+    <view class="label-lg">福利标签</view>
+    <view class="hint">用逗号分隔，如：提供住宿，带教导师制，年终14薪</view>
+    <input class="input-line" placeholder="提供住宿，带教导师制" placeholder-class="ph"
+           value="{{form.perks}}" data-key="perks" bindinput="onInput" />
+  </view>
+
+  <view class="submit {{submitting ? 'submit-dis' : ''}}" bindtap="onSave">
+    {{submitting ? '保存中…' : (isEdit ? '保存修改' : '发布岗位')}}
+  </view>
+
+</view>

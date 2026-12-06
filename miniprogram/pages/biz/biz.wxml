@@ -1,0 +1,183 @@
+<view class="page page-enter">
+
+  <view class="top card-data">
+    <view class="top-row">
+      <view class="top-name">{{company.name || '企业工作台'}}</view>
+      <view class="st {{plan === 'paid' ? 'st-on' : ''}}" bindtap="goUpgrade">
+        {{plan === 'paid' ? '已升级' : (plan === 'free' ? '免费版 · 2 岗' : '免费季')}}
+      </view>
+    </view>
+    <view class="top-sub">免费季内岗位发布不限数量 · 数据只统计本企业</view>
+  </view>
+
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="*this" class="tab {{tab === index ? 'tab-on' : ''}}"
+          data-i="{{index}}" bindtap="switchTab">{{item}}</view>
+  </view>
+
+  <!-- 未认领（B3 无权限） -->
+  <block wx:if="{{noCompany}}">
+    <view class="state-box">
+      <view class="state-title">该企业主页未认领</view>
+      <view class="state-desc">认领后才能发布岗位、查看投递候选人</view>
+      <view class="btn-primary state-btn" bindtap="goClaim">认领企业</view>
+    </view>
+  </block>
+
+  <block wx:else>
+
+    <!-- 岗位 -->
+    <block wx:if="{{tab === 0}}">
+      <view class="bar">
+        <text class="bar-t">{{jobs.length}} 个岗位</text>
+        <view class="bar-actions">
+          <view class="btn-sm btn-sm-line" bindtap="toggleSort">{{sorting ? '完成排序' : '拖拽排序'}}</view>
+          <view class="btn-sm" bindtap="onNew">+ 发布岗位</view>
+        </view>
+      </view>
+
+      <view wx:if="{{error}}" class="err-box">
+        <view class="err-title">加载失败</view>
+        <view class="err-desc">{{error}}</view>
+        <view class="btn-outline state-btn" bindtap="loadJobs">重试</view>
+      </view>
+      <view wx:if="{{loading}}" class="loading">加载中…</view>
+      <view wx:if="{{!loading && jobs.length === 0 && !error}}" class="state-box">
+        <view class="state-title">还没有岗位</view>
+        <view class="state-desc">发布第一个岗位，学生就能在首页看到</view>
+        <view class="btn-primary state-btn" bindtap="onNew">发布岗位</view>
+      </view>
+
+      <view wx:if="{{sorting}}" class="sort-tip">按住右侧手柄上下拖动，调整岗位在学生端的展示顺序</view>
+
+      <!-- 拖拽排序：官方 movable-area / movable-view，交互模型参考 SortableJS -->
+      <movable-area wx:if="{{sorting}}" class="drag-area" style="height: {{jobs.length * ITEM_H}}rpx">
+        <movable-view wx:for="{{jobs}}" wx:key="id" class="drag-item" direction="vertical"
+                      y="{{item.y}}" disabled="{{false}}" damping="40"
+                      bindchange="onDrag" bindtouchend="onDragEnd" data-i="{{index}}"
+                      style="height: {{ITEM_H}}rpx">
+          <view class="jcard is-sort">
+            <view class="jc-top">
+              <view class="jc-main">
+                <view class="jc-title">{{item.title}}</view>
+                <view class="jc-meta">{{item.city}} · {{item.degree}} · {{item.salary}}</view>
+              </view>
+              <image class="grip" src="{{ic.grip}}" mode="aspectFit" />
+            </view>
+          </view>
+        </movable-view>
+      </movable-area>
+
+      <block wx:else>
+        <view wx:for="{{jobs}}" wx:key="id" class="jcard tap rise" style="--i: {{index < 8 ? index : 8}}">
+          <view class="jc-top">
+            <view class="jc-main" data-id="{{item.id}}" bindtap="onEdit">
+              <view class="jc-title">{{item.title}}</view>
+              <view class="jc-meta">{{item.city}} · {{item.degree}} · {{item.salary}}</view>
+            </view>
+            <view class="st {{item.online ? 'st-on' : (item.status === 'pending' ? '' : 'st-off')}}">{{item.statusText}}</view>
+          </view>
+          <view class="jc-foot">
+            <text class="jc-stat"><text class="jc-num">{{item.viewCount}}</text> 浏览 · <text class="jc-num">{{item.applyCount}}</text> 投递</text>
+            <view class="jc-toggle" data-id="{{item.id}}" data-online="{{item.online}}" bindtap="onToggle">
+              {{item.online ? '下架' : '上架'}}
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 候选人 -->
+    <block wx:if="{{tab === 1}}">
+      <view class="bar">
+        <text class="bar-t">{{cands.length}} 位候选人</text>
+        <text class="bar-s">左滑快捷标记</text>
+      </view>
+
+      <view wx:if="{{candsError}}" class="err-box">
+        <view class="err-title">加载失败</view>
+        <view class="err-desc">{{candsError}}</view>
+        <view class="btn-outline state-btn" bindtap="loadCands">重试</view>
+      </view>
+
+      <view wx:if="{{cands.length === 0 && !candsError}}" class="state-box">
+        <view class="state-title">还没有收到投递</view>
+        <view class="state-desc">岗位上线后，学生投递会实时出现在这里</view>
+      </view>
+
+      <swipe-cell wx:for="{{cands}}" wx:key="id" actions="{{swipeActions}}" bind:action="onSwipe"
+                  data-id="{{item.id}}">
+        <view class="ccard tap" data-id="{{item.id}}" bindtap="goCandidate">
+          <view class="cc-av">{{item.name}}</view>
+          <view class="cc-main">
+            <view class="cc-name">{{item.name}}</view>
+            <view class="cc-meta">{{item.college}} · {{item.major}} · {{item.gradYear}}</view>
+            <view class="cc-job">{{item.jobTitle}} · {{item.time}}</view>
+          </view>
+          <view class="st {{item.status === 'interview' || item.status === 'hired' ? 'st-on' : (item.status === 'rejected' ? 'st-off' : '')}}">{{item.statusText}}</view>
+        </view>
+      </swipe-cell>
+      <view class="tip">点候选人查看投递快照；左滑可快捷标记「已查看 / 邀面试」</view>
+    </block>
+
+    <!-- 数据 -->
+    <block wx:if="{{tab === 2}}">
+      <view wx:if="{{statsError}}" class="err-box">
+        <view class="err-title">加载失败</view>
+        <view class="err-desc">{{statsError}}</view>
+        <view class="btn-outline state-btn" bindtap="loadStats">重试</view>
+      </view>
+      <view wx:elif="{{!stats}}" class="loading">加载中…</view>
+      <block wx:else>
+        <view class="grid">
+          <view class="cell">
+            <view class="cell-n">{{stats.onlineJobs}}</view>
+            <view class="cell-l">在招岗位</view>
+          </view>
+          <view class="cell">
+            <view class="cell-n">{{stats.view}}</view>
+            <view class="cell-l">岗位浏览</view>
+          </view>
+          <view class="cell">
+            <view class="cell-n">{{stats.apply}}</view>
+            <view class="cell-l">收到投递</view>
+          </view>
+          <view class="cell">
+            <view class="cell-n">{{stats.recent7}}</view>
+            <view class="cell-l">近 7 天新增</view>
+          </view>
+        </view>
+
+        <view class="card">
+          <view class="section-title">转化</view>
+          <view class="kv">
+            <text class="k">投递转化率（投递 ÷ 浏览）</text>
+            <text class="v">{{stats.cvr === null ? '样本不足' : stats.cvr + '%'}}</text>
+          </view>
+          <view class="kv">
+            <text class="k">简历查看率（已查看 ÷ 投递）</text>
+            <text class="v">{{stats.viewRate === null ? '样本不足' : stats.viewRate + '%'}}</text>
+          </view>
+          <view class="kv">
+            <text class="k">已查看简历</text>
+            <text class="v">{{stats.viewed}} 份</text>
+          </view>
+        </view>
+
+        <view class="card">
+          <view class="section-title">投递生源结构</view>
+          <view wx:if="{{stats.college.length === 0}}" class="hol">暂无数据</view>
+          <view wx:for="{{stats.college}}" wx:key="name" class="bar-row">
+            <text class="bar-name">{{item.name}}</text>
+            <view class="bar-track"><view class="bar-fill" style="width: {{item.pct}}%"></view></view>
+            <text class="bar-num">{{item.n}}</text>
+          </view>
+        </view>
+
+        <view class="foot-note">数据口径与平台大盘一致：只统计本企业，样本不足不展示比率。</view>
+      </block>
+    </block>
+
+  </block>
+
+</view>

@@ -1,0 +1,221 @@
+.page {
+  padding-bottom: 96rpx;
+}
+
+/* ---------- 头部（数据卡） ---------- */
+.hero {
+  text-align: center;
+  padding: 40rpx 32rpx;
+}
+
+.hero-av {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 50%;
+  margin: 0 auto;
+  background: #12264A;
+  color: #FFFFFF;
+  font-size: 48rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.hero-name {
+  color: #1A1D24;
+  font-size: 48rpx;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1.5rpx;
+  margin-top: 24rpx;
+}
+
+.hero-title {
+  color: #646B78;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.hero-company {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 16rpx;
+  border: 1rpx solid #E7E3DA;
+  border-radius: 6rpx;
+  padding: 8rpx 16rpx 8rpx 8rpx;
+  color: #646B78;
+  font-size: 24rpx;
+}
+
+.hc-dot {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 6rpx;
+  background: #12264A;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8rpx;
+}
+
+.hero-stat {
+  color: #646B78;
+  font-size: 24rpx;
+  margin-top: 24rpx;
+}
+
+.hs-num {
+  color: #1A1D24;
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  font-variant-numeric: tabular-nums;
+  margin: 0 8rpx;
+}
+
+/* ---------- KV ---------- */
+.card {
+  margin-top: 16rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64rpx;
+}
+
+.edu-label {
+  font-size: 24rpx;
+  color: #646B78;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.edu-val {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #1A1D24;
+  text-align: right;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- 关于我 ---------- */
+.bio {
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #4A515E;
+}
+
+.tags {
+  margin-top: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* ---------- 信息卡 ---------- */
+.prefer-text {
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #4A515E;
+  display: block;
+}
+
+/* ---------- 可预约时段 ---------- */
+.slot {
+  display: flex;
+  align-items: center;
+  height: 96rpx;
+  border-bottom: 1rpx solid #F0EDE6;
+}
+
+.slot:last-of-type {
+  border-bottom: none;
+}
+
+.slot-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #1A1D24;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.slot-text {
+  font-size: 30rpx;
+  color: #4A515E;
+}
+
+.book-btn {
+  margin-top: 24rpx;
+}
+
+.book-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 16rpx;
+}
+
+/* ---------- 负责的岗位 ---------- */
+.jb {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0EDE6;
+}
+
+.jb:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.jb-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.jb-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1D24;
+}
+
+.jb-meta {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.jb-right {
+  text-align: right;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.jb-salary {
+  color: #1A1D24;
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.jb-apply {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.foot {
+  text-align: center;
+  font-size: 24rpx;
+  color: #646B78;
+  padding: 40rpx 32rpx;
+}

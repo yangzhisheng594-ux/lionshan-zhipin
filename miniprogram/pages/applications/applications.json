@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "投递进展",
+  "usingComponents": {
+    "swipe-cell": "/components/swipe-cell/index"
+  }
+}

@@ -1,0 +1,178 @@
+<view class="page page-enter">
+
+  <!-- 数据带：深色品牌底 88rpx，三组统计 + 双选会胶囊 -->
+  <view class="band card-data is-dark">
+    <view class="band-stats">
+      <view class="bs-item">
+        <text class="bs-num">{{shown.authed}}</text>
+        <text class="bs-label">在校求职</text>
+      </view>
+      <view class="bs-line"></view>
+      <view class="bs-item">
+        <text class="bs-num">{{shown.seeking}}</text>
+        <text class="bs-label">本周活跃</text>
+      </view>
+      <view class="bs-line"></view>
+      <view class="bs-item">
+        <text class="bs-num">{{shown.jobs}}</text>
+        <text class="bs-label">在招岗位</text>
+      </view>
+    </view>
+    <view class="band-pill tap" bindtap="goBanner">
+      <image class="pill-ico" src="{{ic.calendar}}" mode="aspectFit" />
+      <text class="pill-text">{{banner.date}} 双选会</text>
+    </view>
+  </view>
+
+  <!-- 搜索：96 高 / 30 / 圆角 12 -->
+  <view class="search-wrap">
+    <view class="search">
+      <image class="search-ico" src="{{ic.search}}" mode="aspectFit" />
+      <input class="search-input" placeholder="搜岗位、企业，如「食品研发」" placeholder-class="ph"
+             value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+    </view>
+  </view>
+
+  <!-- 合并筛选行：chip 横滑 + 右端筛选按钮（整块可点） -->
+  <view class="filter-row">
+    <scroll-view class="chip-scroll" scroll-x="true">
+      <view wx:for="{{chips}}" wx:key="val" class="chip tap {{type === item.val ? 'chip-on' : ''}}"
+            data-val="{{item.val}}" bindtap="pickType">{{item.label}}</view>
+    </scroll-view>
+    <view class="filter-btn tap" bindtap="openSheet">
+      <image class="filter-ico" src="{{ic.filter}}" mode="aspectFit" />
+      <text class="filter-text">筛选</text>
+    </view>
+  </view>
+
+  <!-- 分区头：眉标（拉丁大字距）+ 衬线标题 -->
+  <view class="sec-head">
+    <view class="sec-head-l">
+      <text class="kicker">CAMPUS · 狮山</text>
+      <text class="sec-title">为你推荐</text>
+    </view>
+    <text class="sec-count">{{total}} 个在招</text>
+  </view>
+
+  <view wx:if="{{error}}" class="err-bar" bindtap="loadRemote">! {{error}}，点击重试</view>
+
+  <block wx:for="{{list}}" wx:key="id">
+    <view class="job-card tap rise" style="--i: {{index < 8 ? index : 8}}"
+          data-id="{{item.id}}" bindtap="goJob">
+      <view class="jc-top">
+        <view class="logo">
+          <image class="logo-ico" src="{{item.logoIcon}}" mode="aspectFit" />
+        </view>
+        <view class="jc-main">
+          <view class="jc-title-row">
+            <text class="jc-title">{{item.title}}</text>
+            <text wx:if="{{item.hot}}" class="tag-hot jc-hot">热</text>
+          </view>
+          <view class="jc-company">
+            <text class="jc-cname">{{item.companyName}}</text>
+            <text wx:if="{{item.verified}}" class="st st-on jc-verified">已认证</text>
+          </view>
+        </view>
+        <view class="jc-salary">
+          <text class="sal-num">{{item.salaryNum}}</text>
+          <text wx:if="{{item.salaryUnit}}" class="sal-unit">{{item.salaryUnit}}</text>
+        </view>
+      </view>
+
+      <view class="jc-tags">
+        <text class="tag">{{item.city}}</text>
+        <text class="tag">{{item.degree}}</text>
+        <text class="tag">{{item.gradYear}}</text>
+      </view>
+
+      <view class="jc-foot">
+        <view class="jc-iv">
+          <text wx:if="{{item.ivCount > 0}}">{{item.ivCount}} 位面试官已露脸</text>
+          <text wx:else>企业直招</text>
+          <image class="jc-arrow" src="{{ic.chevron}}" mode="aspectFit" />
+        </view>
+        <text class="jc-apply"><text class="jc-apply-n">{{item.applyCount}}</text> 人已投</text>
+      </view>
+    </view>
+
+    <!-- 双选会：列表卡，插在岗位流第 3 条之后 -->
+    <view wx:if="{{index === 2 || (list.length < 3 && index === list.length - 1)}}"
+          class="ev-card tap rise" style="--i: {{index < 8 ? index + 1 : 8}}" bindtap="goBanner">
+      <view class="ev-left">
+        <text class="seal ev-seal">双选会</text>
+        <view class="ev-title">{{banner.title}}</view>
+        <view class="ev-meta">{{banner.date}} {{banner.week}} · {{banner.time}}</view>
+        <view class="ev-meta">{{banner.companies}} 家企业 · 已报名 {{banner.joined}} 人 · {{banner.place}}</view>
+      </view>
+      <view class="ev-right">
+        <view class="ev-day">{{banner.date}}</view>
+        <view class="ev-week">{{banner.week}}</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- B2 筛选无结果 -->
+  <view wx:if="{{list.length === 0}}" class="state-box">
+    <view class="state-title">没有符合条件的岗位</view>
+    <view class="state-desc">当前：{{condText}}</view>
+    <view class="btn-ghost state-btn tap" bindtap="clearFilter">清除筛选</view>
+  </view>
+
+  <view class="list-foot" bindtap="showMetric">
+    共 {{total}} 个岗位 · {{stats.demo ? '演示数据 · ' : ''}}今日 06:00 更新 ›
+  </view>
+
+  <!-- 筛选面板：形态 B，4 组 -->
+  <block wx:if="{{sheetOpen}}">
+    <view class="mask" bindtap="closeSheet"></view>
+    <view class="sheet float-shadow" catchtap="stopBubble">
+      <view class="sheet-head">
+        <text class="sheet-title">筛选</text>
+        <view class="sheet-close tap" bindtap="closeSheet">
+          <image class="sheet-close-ico" src="{{ic.close}}" mode="aspectFit" />
+        </view>
+      </view>
+
+      <scroll-view class="sheet-body" scroll-y="true">
+        <view class="sheet-group">
+          <view class="sheet-label">工作地点</view>
+          <view class="chips">
+            <view wx:for="{{cityOpts}}" wx:key="*this" class="chip tap {{city === item ? 'chip-on' : ''}}"
+                  data-key="city" data-val="{{item}}" bindtap="pickOpt">{{item}}</view>
+          </view>
+        </view>
+
+        <view class="sheet-group">
+          <view class="sheet-label">职位类别</view>
+          <view class="chips">
+            <view wx:for="{{catOpts}}" wx:key="*this" class="chip tap {{cat === item ? 'chip-on' : ''}}"
+                  data-key="cat" data-val="{{item}}" bindtap="pickOpt">{{item}}</view>
+          </view>
+        </view>
+
+        <view class="sheet-group">
+          <view class="sheet-label">学历要求</view>
+          <view class="chips">
+            <view wx:for="{{degOpts}}" wx:key="*this" class="chip tap {{deg === item ? 'chip-on' : ''}}"
+                  data-key="deg" data-val="{{item}}" bindtap="pickOpt">{{item}}</view>
+          </view>
+        </view>
+
+        <view class="sheet-group">
+          <view class="sheet-label">招聘类型</view>
+          <view class="chips">
+            <view wx:for="{{typeOpts}}" wx:key="*this" class="chip tap {{type === item ? 'chip-on' : ''}}"
+                  data-key="type" data-val="{{item}}" bindtap="pickOpt">{{item}}</view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="sheet-foot">
+        <view class="btn-ghost sheet-btn tap" bindtap="resetFilter">重置</view>
+        <view class="btn-primary sheet-btn tap" bindtap="confirmFilter">查看 {{total}} 个岗位</view>
+      </view>
+      <view class="safe-bottom"></view>
+    </view>
+  </block>
+
+</view>

@@ -1,0 +1,7 @@
+<view class="tb">
+  <view wx:for="{{list}}" wx:key="text" class="tb-item {{selected === index ? 'tb-on' : ''}}"
+        data-i="{{index}}" bindtap="onTap">
+    <image class="tb-ico" src="{{selected === index ? item.ico.on : item.ico.off}}" mode="aspectFit" />
+    <view class="tb-text">{{item.text}}</view>
+  </view>
+</view>

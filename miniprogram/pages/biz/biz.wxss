@@ -1,0 +1,416 @@
+.page {
+  padding-bottom: 96rpx;
+}
+
+/* ---------- 页头（数据卡） ---------- */
+.top {
+  padding: 40rpx 32rpx;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-name {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A1D24;
+  line-height: 1.25;
+  letter-spacing: -1.5rpx;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: 16rpx;
+}
+
+.top-row .st {
+  flex-shrink: 0;
+}
+
+.top-sub {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+/* ---------- tabs ---------- */
+.tabs {
+  display: flex;
+  background: #FFFFFF;
+  padding: 0 32rpx;
+  border-bottom: 1rpx solid #E7E3DA;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #646B78;
+  height: 96rpx;
+  line-height: 96rpx;
+  position: relative;
+}
+
+.tab-on {
+  color: #1A1D24;
+  font-weight: 600;
+}
+
+.tab-on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 64rpx;
+  height: 4rpx;
+  background: #1A1D24;
+  transform: translateX(-50%);
+}
+
+/* ---------- 工具条 ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 32rpx;
+}
+
+.bar-t {
+  font-size: 24rpx;
+  color: #646B78;
+}
+
+.bar-s {
+  font-size: 24rpx;
+  color: #646B78;
+}
+
+.loading {
+  text-align: center;
+  color: #646B78;
+  font-size: 24rpx;
+  padding: 40rpx 0;
+}
+
+/* ---------- 岗位行卡（列表卡） ---------- */
+.jcard {
+  background: #FFFFFF;
+  border: 1rpx solid #E7E3DA;
+  border-radius: 16rpx;
+  margin: 0 32rpx 16rpx;
+  padding: 24rpx 32rpx;
+}
+
+.jc-top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.jc-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.jc-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1D24;
+  line-height: 1.4;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.jc-meta {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.jc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0EDE6;
+  min-height: 88rpx;
+  box-sizing: border-box;
+}
+
+.jc-stat {
+  font-size: 24rpx;
+  color: #646B78;
+}
+
+/* HR 的核心判断依据：数字必须跳出来 */
+.jc-num {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A1D24;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1rpx;
+}
+
+/* 视觉 56 高，热区补到 88 */
+.jc-toggle {
+  position: relative;
+  flex-shrink: 0;
+  min-width: 88rpx;
+  height: 56rpx;
+  line-height: 54rpx;
+  text-align: center;
+  padding: 0 24rpx;
+  border: 1rpx solid #E7E3DA;
+  border-radius: 6rpx;
+  color: #646B78;
+  font-size: 24rpx;
+  margin-left: 16rpx;
+  box-sizing: border-box;
+}
+
+.jc-toggle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16rpx;
+  bottom: -16rpx;
+}
+
+/* ---------- 候选人卡 ---------- */
+.ccard {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1rpx solid #E7E3DA;
+  border-radius: 16rpx;
+  margin: 0 32rpx 16rpx;
+  padding: 24rpx 32rpx;
+}
+
+.cc-av {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  background: #12264A;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.cc-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.cc-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1D24;
+}
+
+.cc-meta {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cc-job {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ccard .st {
+  flex-shrink: 0;
+}
+
+.tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #646B78;
+  padding: 16rpx 32rpx;
+}
+
+/* ---------- 数据 tab ---------- */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 16rpx 32rpx 0;
+  background: #FFFFFF;
+  border: 1rpx solid #E7E3DA;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.cell {
+  width: 50%;
+  padding: 32rpx 0;
+  text-align: center;
+  border-bottom: 1rpx solid #F0EDE6;
+}
+
+.cell:nth-child(odd) {
+  border-right: 1rpx solid #F0EDE6;
+}
+
+.cell:nth-child(3),
+.cell:nth-child(4) {
+  border-bottom: none;
+}
+
+.cell-n {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #1A1D24;
+  letter-spacing: -1rpx;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-l {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.card {
+  margin-top: 16rpx;
+}
+
+.kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.k {
+  font-size: 24rpx;
+  color: #646B78;
+}
+
+.v {
+  font-size: 24rpx;
+  color: #1A1D24;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.bar-name {
+  width: 200rpx;
+  font-size: 24rpx;
+  color: #646B78;
+  flex-shrink: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  flex: 1;
+  height: 8rpx;
+  background: #F0EDE6;
+  border-radius: 4rpx;
+  margin: 0 16rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 8rpx;
+  background: #1A1D24;
+  border-radius: 4rpx;
+}
+
+.bar-num {
+  width: 48rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: #646B78;
+  flex-shrink: 0;
+}
+
+.hol {
+  font-size: 24rpx;
+  color: #646B78;
+}
+
+.foot-note {
+  font-size: 24rpx;
+  color: #646B78;
+  text-align: center;
+  padding: 24rpx 32rpx;
+}
+
+/* ---------- 拖拽排序 ---------- */
+.bar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.bar-actions .btn-sm {
+  margin-left: 16rpx;
+}
+
+.sort-tip {
+  font-size: 24rpx;
+  color: #646B78;
+  padding: 0 32rpx 16rpx;
+}
+
+.drag-area {
+  width: 100%;
+  position: relative;
+}
+
+.drag-item {
+  width: 100%;
+  left: 0;
+}
+
+.jcard.is-sort {
+  height: 192rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-color: #C3D3E8;
+  background: #F2F5F9;
+}
+
+.grip {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}

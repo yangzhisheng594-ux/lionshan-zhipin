@@ -1,0 +1,53 @@
+<view class="page page-enter">
+
+  <view class="head card-data">
+    <view class="head-title">校招日历</view>
+    <view class="head-sub">华农校园内的每一场双选会与宣讲会，一个不漏</view>
+    <view class="head-stats">
+      <view class="hs-item">
+        <text class="hs-num">{{headStats.count}}</text>
+        <text class="hs-label">场</text>
+      </view>
+      <view class="hs-item">
+        <text class="hs-num">{{headStats.companies}}</text>
+        <text class="hs-label">家企业到校</text>
+      </view>
+      <view class="hs-item">
+        <text class="hs-num">{{headStats.joined}}</text>
+        <text class="hs-label">人已报名</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="*this" class="tab {{tab === index ? 'tab-on' : ''}}"
+          data-i="{{index}}" bindtap="switchTab">{{item}}</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="ev">
+    <view class="ev-date">
+      <view class="ed-day">{{item.date}}</view>
+      <view class="ed-week">{{item.week}}</view>
+    </view>
+    <view class="ev-body">
+      <view class="ev-top">
+        <text class="st {{item.type === '双选会' ? 'st-on' : ''}}">{{item.type}}</text>
+        <text wx:if="{{item.hot}}" class="tag-hot ev-hot">热门</text>
+      </view>
+      <view class="ev-title">{{item.title}}</view>
+      <view class="ev-meta">{{item.time}} · {{item.place}}</view>
+      <view class="ev-meta">{{item.companies}} 家企业 · 限额 {{item.seats}} · 已报名 {{item.joined}}</view>
+      <view class="ev-desc">{{item.desc}}</view>
+      <view class="ev-actions">
+        <view class="ev-org">{{item.organizer}}</view>
+        <view class="ev-btn {{joined.indexOf(item.id) >= 0 ? 'ev-btn-on' : ''}}"
+              data-id="{{item.id}}" bindtap="onJoin">
+          {{joined.indexOf(item.id) >= 0 ? '已报名' : '报名参加'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot">场次信息由校就业指导中心与企业共同维护</view>
+
+</view>

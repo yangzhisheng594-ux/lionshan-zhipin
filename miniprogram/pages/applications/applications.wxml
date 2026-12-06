@@ -1,0 +1,69 @@
+<view class="page page-enter">
+
+  <!-- 数据卡：三数字 72/700（本屏唯一锚点） -->
+  <view class="sum card-data is-dark">
+    <view class="sum-item">
+      <view class="sum-n">{{summary.total}}</view>
+      <view class="sum-l">总投递</view>
+    </view>
+    <view class="sum-line"></view>
+    <view class="sum-item">
+      <view class="sum-n">{{summary.submitted}}</view>
+      <view class="sum-l">待查看</view>
+    </view>
+    <view class="sum-line"></view>
+    <view class="sum-item">
+      <view class="sum-n">{{summary.interview}}</view>
+      <view class="sum-l">邀面试</view>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="*this" class="tab {{tab === index ? 'tab-on' : ''}}"
+          data-i="{{index}}" bindtap="switchTab">{{item}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:if="{{error}}" class="err-bar">{{error}}</view>
+  <view wx:if="{{!loading && !error && list.length === 0}}" class="state-box">
+    <view class="state-title">还没有投递记录</view>
+    <view class="state-desc">去职位页看看本周在招的岗位</view>
+    <view class="btn-primary state-btn" bindtap="goHome">去看岗位</view>
+  </view>
+
+  <swipe-cell wx:for="{{list}}" wx:key="id" actions="{{swipeActions}}" bind:action="onSwipe" data-job="{{item.jobId}}">
+  <view class="app-card tap" data-id="{{item.jobId}}" bindtap="goJob">
+    <view class="c-top">
+      <view class="c-main">
+        <view class="c-job">{{item.jobTitle}}</view>
+        <view class="c-com">{{item.companyName}}</view>
+      </view>
+      <view class="st {{item.status === 'interview' || item.status === 'hired' ? 'st-on' : (item.status === 'rejected' ? 'st-off' : '')}}">
+        {{item.statusText}}
+      </view>
+    </view>
+
+    <view class="steps">
+      <view class="step">
+        <view class="step-dot {{item.step >= 1 ? 'on' : ''}}"></view>
+        <text class="step-label">投递</text>
+      </view>
+      <view class="step-bar {{item.step >= 2 ? 'on' : ''}}"></view>
+      <view class="step">
+        <view class="step-dot {{item.step >= 2 ? 'on' : ''}}"></view>
+        <text class="step-label">查看</text>
+      </view>
+      <view class="step-bar {{item.step >= 3 ? 'on' : ''}}"></view>
+      <view class="step">
+        <view class="step-dot {{item.step >= 3 ? 'on' : ''}}"></view>
+        <text class="step-label">面试</text>
+      </view>
+    </view>
+
+    <view class="c-foot">{{item.time}}</view>
+  </view>
+  </swipe-cell>
+
+  <view class="foot-note">状态由企业端操作实时更新，非系统自动判定</view>
+
+</view>

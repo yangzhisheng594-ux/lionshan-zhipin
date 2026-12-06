@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>狮山直聘 · 界面预览 v5</title>
+<style>
+:root{
+  --ink:#1A1D24; --body:#4A515E; --sub:#646B78; --hint:#A3A8B0;
+  --line:#E7E3DA; --fill:#F0EDE6; --bg:#F7F5F0; --surface:#fff;
+  --brand-900:#12264A; --brand-700:#1B3A6B; --brand-600:#1D4E89; --brand-500:#3E6FB0;
+  --brand-200:#C3D3E8; --brand-100:#E4EBF4; --brand-050:#F2F5F9;
+  --brass-700:#8A6A1F; --brass-500:#C29A3C; --brass-200:#E8D7B0; --brass-100:#F7EEDC;
+  --seal:#B93A2A; --seal-bg:#FBF0EC; --seal-line:#F0D5CC;
+  --font-serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","STZhongsong","SimSun",serif;
+  --font-sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  --font-num:"DIN Alternate","SF Pro Display","Roboto","Helvetica Neue",Arial,sans-serif;
+  --dur-1:120ms; --dur-2:200ms; --dur-3:320ms; --dur-4:480ms;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-spring:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E8E4DB;font-family:var(--font-sans);color:var(--ink);padding:28px}
+/* 字体三族：标题衬线 / 正文黑体 / 数字等宽 */
+h1,.h1,.sec-title,.sec,.evcard-t,.nav,.state-title,.sheet-title{font-family:var(--font-serif)}
+.bs-num,.sal-num,.sal-unit,.evcard-d,.jc-apply-n,.sum-n,.cell-n,.count,.demo-num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.kicker{font-family:var(--font-num);font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--sub);line-height:1.2}
+.seal{display:inline-block;height:18px;line-height:16px;padding:0 4px;border:1px solid var(--seal);border-radius:2px;color:var(--seal);font-family:var(--font-serif);font-size:11px;font-weight:700;letter-spacing:1px}
+h1{font-size:22px;font-weight:700;margin-bottom:6px}
+.lead{font-size:13px;color:var(--sub);max-width:920px;line-height:1.7;margin-bottom:16px}
+.tokens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tokens b{font-size:12px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--body)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grid{display:flex;flex-wrap:wrap;gap:26px}
+.item{width:392px}
+.cap{font-size:12px;color:var(--sub);margin-bottom:8px}
+.cap b{color:var(--ink)}
+.phone{width:375px;height:667px;background:var(--bg);border-radius:26px;overflow:hidden;position:relative;box-shadow:0 18px 50px rgba(18,38,74,.18);display:flex;flex-direction:column}
+.nav{height:44px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+.body{flex:1;overflow:hidden;position:relative}
+.tabbar{height:53px;background:#fff;border-top:1px solid var(--line);display:flex}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--sub);position:relative;gap:3px}
+.tb.on{color:var(--brand-600);font-weight:600}
+.tb.on::before{content:"";position:absolute;top:0;left:50%;width:24px;height:2px;margin-left:-12px;background:var(--brand-600);border-radius:0 0 2px 2px}
+.tb-ico{width:22px;height:22px;display:block}
+.tb-ico svg{width:22px;height:22px;display:block}
+
+/* 数据带 */
+.band{height:44px;background:var(--brand-900);display:flex;align-items:center;padding:0 16px;color:#fff}
+.band-stats{flex:1;display:flex;align-items:center}
+.bs-item{flex:1;display:flex;align-items:baseline;white-space:nowrap}
+.bs-num{font-size:18px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bs-label{font-size:12px;color:var(--brand-200);margin-left:4px}
+.bs-line{width:1px;height:20px;background:rgba(255,255,255,.18)}
+.band-pill{flex-shrink:0;margin-left:8px;height:24px;padding:0 8px 0 6px;border-radius:12px;background:rgba(194,154,60,.16);border:1px solid rgba(194,154,60,.45);display:flex;align-items:center;font-size:12px;color:#E8C97A;gap:4px}
+.band-pill svg{width:14px;height:14px}
+
+/* 搜索 + 筛选 */
+.search-wrap{margin:12px 16px 0}
+.search{height:48px;background:#fff;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;padding:0 12px;font-size:15px;color:var(--sub);gap:8px}
+.search svg{width:18px;height:18px}
+.filter-row{margin:8px 16px 0;height:44px;display:flex;align-items:center}
+.chips{flex:1;display:flex;gap:8px;overflow:hidden}
+.chip{height:22px;line-height:22px;padding:0 8px;border-radius:3px;background:var(--fill);color:var(--sub);font-size:12px;white-space:nowrap}
+.chip.on{background:var(--brand-600);color:#fff;font-weight:500}
+.filter-btn{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--brand-600);padding-left:12px;border-left:1px solid var(--line);height:44px}
+.filter-btn svg{width:16px;height:16px}
+.sec-head{margin:16px 16px 8px;display:flex;align-items:flex-end;justify-content:space-between}
+.sec-title{font-size:18px;font-weight:700;line-height:1.4}
+.sec-count{font-size:12px;color:var(--sub)}
+
+/* 岗位卡 */
+.jcard{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0 16px 8px;padding:12px 16px 4px}
+.jc-top{display:flex;align-items:center}
+.logo{width:44px;height:44px;border-radius:8px;background:var(--brand-900);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:12px}
+.logo svg{width:24px;height:24px}
+.jc-main{flex:1;min-width:0}
+.jc-title-row{display:flex;align-items:center}
+.jc-title{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag-hot{display:inline-block;height:20px;line-height:19px;padding:0 7px;border:1px solid #E8D7B0;border-radius:3px;background:var(--brass-100);color:var(--brass-700);font-size:12px;font-weight:600;margin-left:4px;flex-shrink:0}
+.jc-company{display:flex;align-items:center;margin-top:4px}
+.jc-cname{font-size:12px;color:var(--sub);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{display:inline-block;height:22px;line-height:21px;padding:0 8px;border:1px solid var(--line);border-radius:3px;font-size:12px;font-weight:500;color:var(--sub);white-space:nowrap}
+.st-on{color:var(--brand-700);background:var(--brand-050);border-color:var(--brand-200);font-weight:600}
+.st-off{color:var(--sub);background:var(--fill);border-color:var(--fill);font-weight:400}
+.jc-verified{height:18px;line-height:17px;padding:0 4px;font-weight:400;margin-left:4px;flex-shrink:0}
+.jc-salary{width:80px;flex:0 0 80px;display:flex;align-items:baseline;justify-content:flex-end}
+.sal-num{font-size:18px;font-weight:700;color:var(--brass-700);font-variant-numeric:tabular-nums}
+.sal-unit{font-size:12px;font-weight:600;color:var(--brass-700);margin-left:1px}
+.jc-tags{display:flex;gap:4px;margin-top:4px}
+.tag{height:22px;line-height:22px;padding:0 8px;border-radius:3px;background:var(--fill);color:var(--sub);font-size:12px}
+.jc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:4px;margin-top:4px;border-top:1px solid var(--fill)}
+.jc-iv{font-size:12px;color:var(--sub);display:flex;align-items:center}
+.ico-s{display:inline-flex;width:12px;height:12px;margin-left:2px}
+.ico-s svg{width:12px;height:12px}
+.jc-apply{font-size:12px;color:var(--sub)}
+.jc-apply-n{font-size:15px;font-weight:700;color:var(--brand-600);font-variant-numeric:tabular-nums}
+.evcard{background:var(--brand-050);border:1px solid var(--brand-200);border-radius:8px;margin:0 16px 8px;padding:12px 16px;display:flex;align-items:center}
+.evcard-l{flex:1;min-width:0;padding-right:8px}
+.evcard-t{font-size:18px;font-weight:700;line-height:1.4}
+.evcard-m{font-size:12px;color:var(--sub);margin-top:4px}
+.evcard-r{width:60px;text-align:center;border-left:1px solid var(--brand-200)}
+.evcard-d{font-size:18px;font-weight:700;color:var(--brand-600)}
+.evcard-w{font-size:12px;color:var(--sub);margin-top:4px}
+.list-foot{text-align:center;font-size:12px;color:var(--sub);padding:8px 16px 24px}
+
+/* 通用卡 */
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0 16px 8px;padding:12px 16px}
+.card-info{background:var(--brand-050);border-radius:8px;margin:0 16px 8px;padding:20px 16px 20px 18px;border-left:3px solid var(--brand-600)}
+.h1{font-size:24px;font-weight:700;line-height:1.25}
+.sec{font-size:18px;font-weight:600;margin-bottom:12px}
+.p{font-size:15px;line-height:1.8;color:var(--body)}
+.kv{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);padding:6px 0}
+.kv b{color:var(--ink);font-weight:500}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--brand-100);color:var(--brand-700);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.row{display:flex;align-items:center;gap:12px}
+.btn-primary{height:48px;border-radius:8px;background:var(--brand-600);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.btn-ghost{height:48px;border-radius:8px;background:var(--brand-100);color:var(--brand-700);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.btn-sm{height:32px;padding:0 14px;border-radius:3px;background:var(--brand-600);color:#fff;font-size:12px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.btn-sm.line{background:#fff;color:var(--brand-600);border:1px solid var(--brand-600)}
+.bottombar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px}
+.bb-ico{width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--sub);gap:2px}
+.bb-ico svg{width:20px;height:20px}
+.dark-sum{background:var(--brand-900);color:#fff;display:flex;padding:20px 0}
+.sum-item{flex:1;text-align:center}
+.sum-n{font-size:36px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.sum-l{font-size:12px;color:var(--brand-200);margin-top:4px}
+.sum-line{width:1px;background:rgba(255,255,255,.18)}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line)}
+.tab{flex:1;height:48px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--sub);position:relative}
+.tab.on{color:var(--ink);font-weight:500}
+.tab.on::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--brand-600)}
+.steps{display:flex;align-items:center;margin-top:12px}
+.dot{width:5px;height:5px;border-radius:50%;background:#E7E3DA}
+.dot.on{background:var(--brand-600)}
+.sbar{flex:1;height:1.5px;background:#E7E3DA}
+.sbar.on{background:var(--brand-600)}
+.steplab{font-size:12px;color:var(--sub);margin-top:4px}
+.bar-track{height:4px;background:var(--fill);border-radius:2px;overflow:hidden;flex:1}
+.bar-fill{height:4px;background:var(--brand-600);border-radius:2px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px 8px}
+.cell{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+.cell-n{font-size:24px;font-weight:700;line-height:1}
+.cell-l{font-size:12px;color:var(--sub);margin-top:6px}
+
+/* 左滑 */
+.swipe{position:relative;overflow:hidden;margin:0 16px 8px}
+.swipe-body{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;position:relative;z-index:2;transition:transform var(--dur-3) var(--ease-spring);cursor:pointer}
+.swipe-acts{position:absolute;right:0;top:0;bottom:0;display:flex;z-index:1}
+.swipe-act{width:80px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;background:var(--fill);color:var(--ink)}
+.swipe-act.pri{background:var(--brand-600);color:#fff}
+.swipe.open .swipe-body{transform:translateX(-160px)}
+.swipe-hint{font-size:12px;color:var(--sub);padding:0 16px 8px}
+
+/* 拖拽 */
+.draglist{margin:0 16px}
+.dragitem{background:var(--brand-050);border:1px solid var(--brand-200);border-radius:8px;height:56px;margin-bottom:8px;display:flex;align-items:center;padding:0 16px;cursor:grab;user-select:none;transition:transform var(--dur-2) var(--ease-out),box-shadow var(--dur-2)}
+.dragitem.dragging{box-shadow:0 8px 24px rgba(18,38,74,.18);transform:scale(1.02);cursor:grabbing}
+.dragitem .t{flex:1;font-size:15px;font-weight:600}
+.dragitem .m{font-size:12px;color:var(--sub)}
+.grip{width:20px;height:20px}
+.grip svg{width:20px;height:20px}
+
+/* 动效演示 */
+.demo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:26px;max-width:1180px}
+.demo h2{font-size:16px;margin-bottom:4px}
+.demo p{font-size:12px;color:var(--sub);margin-bottom:14px}
+.demo-row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.demo-box{width:150px}
+.demo-card{background:var(--brand-050);border:1px solid var(--brand-200);border-radius:8px;padding:12px;font-size:12px;color:var(--brand-700)}
+.sheetdemo{width:220px;height:130px;background:var(--bg);border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden}
+.sheetdemo .mask{position:absolute;inset:0;background:rgba(18,38,74,.45);animation:maskIn var(--dur-2) linear both}
+.sheetdemo .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;padding:12px;font-size:12px;animation:sheetIn var(--dur-3) var(--ease-spring) both;box-shadow:0 -4px 16px rgba(18,38,74,.12)}
+.count{font-size:36px;font-weight:700;color:var(--brand-600);font-variant-numeric:tabular-nums;line-height:1}
+.sk{height:10px;border-radius:4px;background:#E7E3DA;animation:skBreath 1.4s linear infinite;margin-bottom:6px}
+.src{font-size:12px;color:var(--sub);line-height:1.9;max-width:1180px}
+.src b{color:var(--ink)}
+.src a{color:var(--brand-600);text-decoration:none}
+
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes maskIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes skBreath{0%,100%{opacity:.55}50%{opacity:1}}
+.page-enter{animation:pageIn var(--dur-3) var(--ease-out) both}
+.rise{animation:riseIn var(--dur-3) var(--ease-out) both;animation-delay:calc(var(--i,0) * 40ms)}
+.tap{transition:transform var(--dur-1) var(--ease-out),opacity var(--dur-1) linear}
+.tap:active{transform:scale(.97);opacity:.9}
+.replay{margin-top:14px}
+</style>
+</head>
+<body>
+<h1>狮山直聘 · 界面预览 v5</h1>
+<p class="lead">v5 只解决两件事：<b>字体被设计过</b>（标题宋体 / 正文黑体 / 数字 DIN 等宽三族，字重、行高、字距逐档定死）；<b>配色有校园身份</b>（纸白暖底 + 学院深蓝给 B 端严肃感 + 朱砂红榜 + 徽章金给钱和热度，零绿）。</p>
+<div class="tokens">
+  <b><span class="sw" style="background:#F7F5F0"></span>纸白底 bg #F7F5F0</b>
+  <b><span class="sw" style="background:#12264A"></span>学院蓝 brand-900 #12264A</b>
+  <b><span class="sw" style="background:#1D4E89"></span>主色 brand-600 #1D4E89</b>
+  <b><span class="sw" style="background:#C3D3E8"></span>brand-200 #C3D3E8</b>
+  <b><span class="sw" style="background:#B93A2A"></span>朱砂 seal #B93A2A</b>
+  <b><span class="sw" style="background:#8A6A1F"></span>徽章金 brass-700 #8A6A1F</b>
+  <b><span class="sw" style="background:#F7EEDC"></span>brass-100 #F7EEDC</b>
+  <b><span class="sw" style="background:#1A1D24"></span>墨 ink #1A1D24</b>
+  <b><span class="sw" style="background:#646B78"></span>次要 sub #646B78</b>
+  <b><span class="sw" style="background:#E7E3DA"></span>暖线 line #E7E3DA</b>
+  <b>字号 5 值 72/48/36/30/24rpx</b>
+  <b>动效 120/200/320/480ms</b>
+</div>
+
+<div class="demo">
+  <h2>字体系统（三族，不是默认字体）</h2>
+  <p>标题族 = 宋体系，只给 ≥36rpx 的标题；正文族 = 黑体系，30/24rpx 全部可读文本；数字族 = DIN 系等宽数字，纵向对齐。眉标用拉丁大字距，印章签用朱砂衬线。</p>
+  <div class="demo-row" style="align-items:flex-start;gap:34px">
+    <div style="width:300px">
+      <div class="kicker">CAMPUS · 狮山</div>
+      <div class="h1" style="margin-top:6px">2027 届秋季双选会</div>
+      <div class="sec" style="margin-top:10px">农牧食品与生物医药专场</div>
+      <div class="p" style="font-size:14px;margin-top:8px">正文族：岗位职责、任职要求、企业介绍等所有长文本，行高 1.8，不做衬线，保证小字号可读。</div>
+    </div>
+    <div style="width:200px">
+      <div class="demo-num" style="font-size:40px;font-weight:700;line-height:1">9-13K</div>
+      <div class="demo-num" style="font-size:40px;font-weight:700;line-height:1;color:var(--brand-600)">11-08</div>
+      <div class="demo-num" style="font-size:40px;font-weight:700;line-height:1;color:var(--brass-700)">412</div>
+      <div style="font-size:12px;color:var(--sub);margin-top:8px">数字族：tabular-nums 等宽，薪资 / 日期 / 统计纵向对齐</div>
+    </div>
+    <div style="width:220px">
+      <span class="seal">双选会</span>
+      <span class="seal" style="margin-left:6px">校方认证</span>
+      <div style="font-size:12px;color:var(--sub);margin-top:10px">印章签：朱砂 2rpx 描边 + 衬线字，只给红榜 / 校方公告 / 现场活动</div>
+      <div style="margin-top:12px"><span class="tag-hot">热</span><span class="st st-on" style="margin-left:6px">已认证</span></div>
+      <div style="font-size:12px;color:var(--sub);margin-top:6px">徽章金只给「钱和热度」，学院蓝只给「可信和状态」</div>
+    </div>
+  </div>
+</div>
+
+<div class="demo">
+  <h2>动效与手势演示（真实可交互）</h2>
+  <p>入场 stagger 40ms/条 · 按下 scale 0.97 / 120ms · 弹层弹簧 cubic-bezier(.32,.72,0,1) · 数字 320ms 滚动 · 骨架屏 1.4s 呼吸 · 左滑阈值 40% · 拖拽长按排序</p>
+  <div class="demo-row">
+    <div class="demo-box"><div class="demo-card rise" style="--i:0">入场 0ms</div><div class="demo-card rise" style="--i:2;margin-top:6px">入场 80ms</div><div class="demo-card rise" style="--i:4;margin-top:6px">入场 160ms</div></div>
+    <div class="demo-box" style="width:230px"><div class="sheetdemo"><div class="mask"></div><div class="sheet">底部弹层 · 弹簧曲线</div></div></div>
+    <div class="demo-box"><div class="count" id="count">0</div><div style="font-size:12px;color:var(--sub);margin-top:4px">数字滚动 320ms</div></div>
+    <div class="demo-box"><div class="sk" style="width:100%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:85%"></div><div style="font-size:12px;color:var(--sub)">骨架屏呼吸</div></div>
+    <div class="demo-box"><div class="btn-primary tap" style="height:40px;font-size:13px">按我有反馈</div><div class="btn-ghost tap" style="height:40px;font-size:13px;margin-top:8px">次按钮</div></div>
+  </div>
+  <div class="btn-sm line replay tap" onclick="replay()">重播动效</div>
+</div>
+
+<div class="grid">
+
+  <div class="item">
+    <div class="cap"><b>① 职位首页</b> · 深色数据带 + 图标 logo + 琥珀薪资 + 3 张完整卡</div>
+    <div class="phone">
+      <div class="nav">狮山直聘</div>
+      <div class="body page-enter">
+        <div class="band">
+          <div class="band-stats">
+            <div class="bs-item"><span class="bs-num" data-count="38">38</span><span class="bs-label">在校求职</span></div>
+            <div class="bs-line"></div>
+            <div class="bs-item"><span class="bs-num" data-count="24">24</span><span class="bs-label">本周活跃</span></div>
+            <div class="bs-line"></div>
+            <div class="bs-item"><span class="bs-num" data-count="12">12</span><span class="bs-label">在招岗位</span></div>
+          </div>
+          <div class="band-pill tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C29A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg>11-08 双选会</div>
+        </div>
+        <div class="search-wrap"><div class="search"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>搜岗位、企业，如「食品研发」</div></div>
+        <div class="filter-row">
+          <div class="chips"><span class="chip on">全部岗位</span><span class="chip">校招正式</span><span class="chip">暑期实习</span><span class="chip">管培生</span></div>
+          <div class="filter-btn tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></svg>筛选</div>
+        </div>
+        <div class="sec-head"><span style="display:flex;flex-direction:column"><span class="kicker">CAMPUS · 狮山</span><span class="sec-title" style="margin-top:3px">为你推荐</span></span><span class="sec-count">8 个在招</span></div>
+        
+  <div class="jcard tap rise" style="--i:0">
+    <div class="jc-top">
+      <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /></svg></div>
+      <div class="jc-main">
+        <div class="jc-title-row"><span class="jc-title">养殖生产管理培训生</span><span class="tag-hot">热</span></div>
+        <div class="jc-company"><span class="jc-cname">牧原食品股份有限公司</span><span class="st st-on jc-verified">已认证</span></div>
+      </div>
+      <div class="jc-salary"><span class="sal-num">9-13</span><span class="sal-unit">K</span></div>
+    </div>
+    <div class="jc-tags"><span class="tag">河南南阳</span><span class="tag">本科</span><span class="tag">2028届</span></div>
+    <div class="jc-foot">
+      <span class="jc-iv">2 位面试官已露脸 <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></span>
+      <span class="jc-apply"><span class="jc-apply-n">9</span> 人已投</span>
+    </div>
+  </div>
+  <div class="jcard tap rise" style="--i:1">
+    <div class="jc-top">
+      <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg></div>
+      <div class="jc-main">
+        <div class="jc-title-row"><span class="jc-title">蛋白纯化工艺工程师</span><span class="tag-hot">热</span></div>
+        <div class="jc-company"><span class="jc-cname">武汉禾元生物科技股份有限公司</span><span class="st st-on jc-verified">已认证</span></div>
+      </div>
+      <div class="jc-salary"><span class="sal-num">9-14</span><span class="sal-unit">K</span></div>
+    </div>
+    <div class="jc-tags"><span class="tag">湖北武汉</span><span class="tag">本科</span><span class="tag">2028届</span></div>
+    <div class="jc-foot">
+      <span class="jc-iv">1 位面试官已露脸 <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></span>
+      <span class="jc-apply"><span class="jc-apply-n">6</span> 人已投</span>
+    </div>
+  </div>
+  <div class="jcard tap rise" style="--i:2">
+    <div class="jc-top">
+      <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></svg></div>
+      <div class="jc-main">
+        <div class="jc-title-row"><span class="jc-title">食品研发管培生</span><span class="tag-hot">热</span></div>
+        <div class="jc-company"><span class="jc-cname">温氏食品集团股份有限公司</span><span class="st st-on jc-verified">已认证</span></div>
+      </div>
+      <div class="jc-salary"><span class="sal-num">8-11</span><span class="sal-unit">K</span></div>
+    </div>
+    <div class="jc-tags"><span class="tag">广东云浮</span><span class="tag">本科</span><span class="tag">2028届</span></div>
+    <div class="jc-foot">
+      <span class="jc-iv">1 位面试官已露脸 <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></span>
+      <span class="jc-apply"><span class="jc-apply-n">7</span> 人已投</span>
+    </div>
+  </div>
+        <div class="evcard tap rise" style="--i:3">
+          <div class="evcard-l"><span class="seal" style="margin-bottom:5px">双选会</span><div class="evcard-t">2027 届秋季双选会 · 农牧食品与生物医药专场</div><div class="evcard-m">11-08 周六 · 09:00 - 15:00</div><div class="evcard-m">86 家企业 · 已报名 412 人 · 狮子山广场</div></div>
+          <div class="evcard-r"><div class="evcard-d">11-08</div><div class="evcard-w">周六</div></div>
+        </div>
+        <div class="list-foot">共 8 个岗位 · 演示数据 · 今日 06:00 更新 ›</div>
+      </div>
+      
+  <div class="tabbar">
+    <div class="tb on"><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span>职位</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></span><span>宣讲会</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>消息</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></span><span>我的</span></div>
+  </div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="cap"><b>② 岗位详情</b> · 面试官信息卡（品牌浅底 + 左竖条）+ 品牌色主按钮</div>
+    <div class="phone">
+      <div class="nav">职位详情</div>
+      <div class="body page-enter">
+        <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:16px">
+          <div class="row" style="align-items:flex-start"><div class="h1" style="flex:1">养殖生产管理培训生</div><span class="tag-hot">热门</span></div>
+          <div style="margin-top:6px"><span class="sal-num">9-13K</span><span style="font-size:12px;color:var(--brass-700);margin-left:4px">· 14薪</span></div>
+          <div class="jc-tags" style="margin-top:8px"><span class="tag">河南南阳</span><span class="tag">本科</span><span class="tag">校招正式</span><span class="tag">招 60 人</span></div>
+          <div style="font-size:12px;color:var(--sub);margin-top:8px">本周 <b style="color:var(--brand-600)">18</b> 人看过 · <b style="color:var(--brand-600)">9</b> 人投递 · 发布于 11-01</div>
+        </div>
+        <div class="card tap" style="margin-top:8px;display:flex;align-items:center">
+          <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /></svg></div>
+          <div style="flex:1;min-width:0;margin-left:12px"><div style="font-size:15px;font-weight:600">牧原食品股份有限公司</div><div style="font-size:12px;color:var(--sub);margin-top:4px">农牧食品 · 民企 · 10000人以上</div></div>
+          <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+        </div>
+        <div class="card"><div class="sec">岗位职责</div><div class="p">负责场区生产计划执行，包括配怀、产房、保育、育肥全流程轮岗；记录并分析生产数据，输出改进建议。</div></div>
+        <div class="card-info"><div class="sec">面试官</div>
+          <div class="row"><div class="avatar">李</div><div style="flex:1"><div style="font-size:15px;font-weight:600">李振华 <span style="font-size:12px;color:var(--sub);font-weight:400">养殖事业部 HRD</span></div><div style="font-size:12px;color:var(--sub);margin-top:4px">看重驻场意愿与数据敏感度</div></div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div>
+        </div>
+        <div class="bottombar">
+          <div class="bb-ico tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></svg>收藏</div>
+          <div class="bb-ico tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>分享</div>
+          <div class="btn-primary tap" style="flex:1">立即投递</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="cap"><b>③ 面试官</b> · 品牌浅底头像 + 「我会怎么看你」信息卡</div>
+    <div class="phone">
+      <div class="nav">面试官</div>
+      <div class="body page-enter">
+        <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:20px 16px;text-align:center">
+          <div class="avatar" style="width:72px;height:72px;font-size:24px;margin:0 auto">李</div>
+          <div class="h1" style="margin-top:12px">李振华</div>
+          <div style="font-size:12px;color:var(--sub);margin-top:4px">牧原食品 · 养殖事业部 HRD</div>
+          <div style="font-size:12px;color:var(--sub);margin-top:8px">主页被 <b style="color:var(--brand-600);font-size:18px">2860</b> 名华农同学看过 · 从业 11 年</div>
+        </div>
+        <div class="card" style="margin-top:8px"><div class="kv"><span>教育背景</span><b>华中农业大学 动物科学 本科</b></div><div class="kv"><span>常驻城市</span><b>河南南阳</b></div></div>
+        <div class="card-info"><div class="sec">我会怎么看你</div><div class="p">不要求你有过养殖经验，但要看两件事：能不能接受驻场，以及能不能把数据说清楚。</div></div>
+        <div class="card"><div class="sec">可预约时段</div><div class="jc-tags"><span class="chip on">11-09 下午</span><span class="chip">11-10 上午</span><span class="chip">11-11 晚</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="cap"><b>④ 宣讲会</b> · 日期品牌色 + 报名按钮</div>
+    <div class="phone">
+      <div class="nav">宣讲会</div>
+      <div class="body page-enter">
+        <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:16px">
+          <div class="h1">校招日历</div>
+          <div style="font-size:12px;color:var(--sub);margin-top:4px">11 月 · 3 场双选会 · 12 场宣讲会</div>
+        </div>
+        <div class="tabs"><div class="tab on">全部</div><div class="tab">双选会</div><div class="tab">宣讲会</div></div>
+        <div class="card tap rise" style="--i:0;margin-top:8px">
+          <div class="row" style="align-items:flex-start"><div style="flex:1"><div style="font-size:18px;font-weight:600">2027 届秋季双选会 · 农牧食品与生物医药专场</div><div style="font-size:12px;color:var(--sub);margin-top:6px">11-08 周六 · 09:00 - 15:00 · 狮子山广场</div><div style="font-size:12px;color:var(--sub);margin-top:4px">86 家企业 · 已报名 412 人</div></div><div style="text-align:center;padding-left:12px;border-left:1px solid var(--line)"><div style="font-size:18px;font-weight:700;color:var(--brand-600)">11-08</div><div style="font-size:12px;color:var(--sub);margin-top:4px">周六</div></div></div>
+          <div class="btn-primary tap" style="height:32px;font-size:12px;margin-top:12px">立即报名</div>
+        </div>
+        <div class="card tap rise" style="--i:1">
+          <div class="row" style="align-items:flex-start"><div style="flex:1"><div style="font-size:18px;font-weight:600">禾元生物 · 蛋白药研发线上宣讲</div><div style="font-size:12px;color:var(--sub);margin-top:6px">11-12 周三 · 19:30 - 20:30 · 线上</div></div><div style="text-align:center;padding-left:12px;border-left:1px solid var(--line)"><div style="font-size:18px;font-weight:700;color:var(--brand-600)">11-12</div><div style="font-size:12px;color:var(--sub);margin-top:4px">周三</div></div></div>
+          <div class="btn-ghost tap" style="height:32px;font-size:12px;margin-top:12px">已报名</div>
+        </div>
+      </div>
+      
+  <div class="tabbar">
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span>职位</span></div>
+    <div class="tb on"><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></span><span>宣讲会</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>消息</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></span><span>我的</span></div>
+  </div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="cap"><b>⑤ 投递进展</b> · 深色汇总 + 左滑操作（点卡片试试）</div>
+    <div class="phone">
+      <div class="nav">投递进展</div>
+      <div class="body page-enter">
+        <div class="dark-sum">
+          <div class="sum-item"><div class="sum-n" data-count="3">3</div><div class="sum-l">总投递</div></div>
+          <div class="sum-line"></div>
+          <div class="sum-item"><div class="sum-n" data-count="1">1</div><div class="sum-l">待查看</div></div>
+          <div class="sum-line"></div>
+          <div class="sum-item"><div class="sum-n" data-count="1">1</div><div class="sum-l">邀面试</div></div>
+        </div>
+        <div class="tabs"><div class="tab on">全部</div><div class="tab">待查看</div><div class="tab">已查看</div><div class="tab">邀面试</div><div class="tab">已结束</div></div>
+        <div class="swipe-hint" style="margin-top:8px">← 左滑卡片查看操作</div>
+        <div class="swipe" onclick="this.classList.toggle('open')">
+          <div class="swipe-acts"><div class="swipe-act pri">查看岗位</div></div>
+          <div class="swipe-body">
+            <div class="row" style="align-items:flex-start"><div style="flex:1"><div style="font-size:18px;font-weight:600">养殖生产管理培训生</div><div style="font-size:12px;color:var(--sub);margin-top:4px">牧原食品股份有限公司</div></div><span class="st st-on">邀面试</span></div>
+            <div class="steps"><div class="dot on"></div><div class="sbar on"></div><div class="dot on"></div><div class="sbar on"></div><div class="dot on"></div></div>
+            <div class="row" style="justify-content:space-between;margin-top:4px"><span class="steplab">投递</span><span class="steplab">查看</span><span class="steplab">面试</span></div>
+            <div style="font-size:12px;color:var(--sub);margin-top:8px">11-05 14:20</div>
+          </div>
+        </div>
+        <div class="swipe" onclick="this.classList.toggle('open')">
+          <div class="swipe-acts"><div class="swipe-act pri">查看岗位</div></div>
+          <div class="swipe-body">
+            <div class="row" style="align-items:flex-start"><div style="flex:1"><div style="font-size:18px;font-weight:600">蛋白纯化工艺工程师</div><div style="font-size:12px;color:var(--sub);margin-top:4px">武汉禾元生物科技股份有限公司</div></div><span class="st">待查看</span></div>
+            <div class="steps"><div class="dot on"></div><div class="sbar"></div><div class="dot"></div><div class="sbar"></div><div class="dot"></div></div>
+            <div style="font-size:12px;color:var(--sub);margin-top:8px">11-06 09:12</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--sub);text-align:center;padding:16px">状态由企业端操作实时更新</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="cap"><b>⑥ 我的</b> · 72% 唯一锚点 + 品牌色认证卡</div>
+    <div class="phone">
+      <div class="nav">我的</div>
+      <div class="body page-enter">
+        <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:16px">
+          <div class="row"><div class="avatar" style="width:56px;height:56px;border-radius:8px;font-size:18px">杨</div><div style="flex:1"><div class="h1" style="font-size:24px">杨志胜</div><div style="font-size:12px;color:var(--sub);margin-top:4px">华中农业大学 · 2028 届</div></div></div>
+          <div style="margin-top:16px"><div class="row" style="align-items:baseline"><span style="font-size:36px;font-weight:700;line-height:1">72%</span><span style="font-size:12px;color:var(--sub);margin-left:8px">简历完整度</span></div><div class="bar-track" style="height:3px;margin-top:8px"><div class="bar-fill" style="width:72%;height:3px"></div></div><div style="font-size:12px;color:var(--sub);margin-top:8px">再补 2 项即可被企业搜到</div></div>
+        </div>
+        <div class="grid4" style="margin-top:8px">
+          <div class="cell" style="text-align:center"><div class="cell-n" style="font-size:18px">3</div><div class="cell-l">已投递</div></div>
+          <div class="cell" style="text-align:center"><div class="cell-n" style="font-size:18px">1</div><div class="cell-l">已报名</div></div>
+        </div>
+        <div class="card tap"><div class="row"><div style="flex:1"><div style="font-size:15px;font-weight:600">学籍认证 · 已通过</div><div style="font-size:12px;color:var(--sub);margin-top:4px">学信网验证码 + 抽检通过</div></div><span class="st st-on">已认证</span></div></div>
+        <div class="card tap"><div class="row"><div style="flex:1"><div style="font-size:15px;font-weight:600">我是企业 · 认领主页</div><div style="font-size:12px;color:var(--sub);margin-top:4px">发布岗位、查看候选人</div></div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div></div>
+        <div class="card"><div class="row"><div style="flex:1;font-size:15px">我的简历</div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="row" style="margin-top:12px"><div style="flex:1;font-size:15px">投递进展</div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="row" style="margin-top:12px"><div style="flex:1;font-size:15px">隐私与授权</div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div></div>
+      </div>
+      
+  <div class="tabbar">
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span>职位</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></span><span>宣讲会</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>消息</span></div>
+    <div class="tb on"><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></span><span>我的</span></div>
+  </div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="cap"><b>⑦ 企业工作台</b> · 拖拽排序（可拖）+ 候选人左滑标记</div>
+    <div class="phone">
+      <div class="nav">企业工作台</div>
+      <div class="body page-enter">
+        <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:16px">
+          <div class="row"><div class="h1" style="flex:1;font-size:24px">牧原食品股份有限公司</div><span class="st st-on">免费季</span></div>
+          <div style="font-size:12px;color:var(--sub);margin-top:4px">免费季内岗位发布不限数量 · 数据只统计本企业</div>
+        </div>
+        <div class="tabs"><div class="tab on">岗位</div><div class="tab">候选人</div><div class="tab">数据</div></div>
+        <div class="row" style="justify-content:space-between;padding:12px 16px 8px"><span style="font-size:12px;color:var(--sub)">3 个岗位 · 拖动排序</span><span class="btn-sm line tap">完成排序</span></div>
+        <div class="draglist" id="draglist">
+          <div class="dragitem"><div style="flex:1"><div class="t">养殖生产管理培训生</div><div class="m">河南南阳 · 本科 · 9-13K</div></div><span class="grip"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></svg></span></div>
+          <div class="dragitem"><div style="flex:1"><div class="t">蛋白纯化工艺工程师</div><div class="m">湖北武汉 · 本科 · 9-14K</div></div><span class="grip"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></svg></span></div>
+          <div class="dragitem"><div style="flex:1"><div class="t">食品研发管培生</div><div class="m">广东云浮 · 本科 · 8-11K</div></div><span class="grip"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></svg></span></div>
+        </div>
+        <div style="font-size:12px;color:var(--sub);padding:8px 16px">候选人 · 左滑快捷标记</div>
+        <div class="swipe" onclick="this.classList.toggle('open')">
+          <div class="swipe-acts"><div class="swipe-act">已查看</div><div class="swipe-act pri">邀面试</div></div>
+          <div class="swipe-body"><div class="row"><div class="avatar">张</div><div style="flex:1"><div style="font-size:15px;font-weight:600">张同学</div><div style="font-size:12px;color:var(--sub);margin-top:4px">动科学院 · 动物科学 · 2028届</div><div style="font-size:12px;color:var(--sub);margin-top:2px">养殖生产管理培训生 · 11-06 09:12</div></div><span class="st">待查看</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="src" style="margin-top:26px">
+<b>方案来源与许可</b>：
+图标 <a href="https://github.com/lucide-icons/lucide">lucide-icons/lucide</a>（ISC，内联 SVG，未改图形）·
+弹簧与入场曲线 <a href="https://github.com/motiondivision/motion">motiondivision/motion</a>（MIT，36.1k★）·
+拖拽排序交互模型 <a href="https://github.com/SortableJS/Sortable">SortableJS/Sortable</a>（MIT，31.2k★）·
+左滑阈值与回弹 <a href="https://github.com/youzan/vant-weapp">youzan/vant-weapp</a>（MIT，18.5k★）·
+列表过渡思路 <a href="https://github.com/formkit/auto-animate">formkit/auto-animate</a>（MIT，14.0k★）·
+动效时长分级 <a href="https://github.com/Tencent/tdesign-miniprogram">Tencent/tdesign-miniprogram</a>（MIT，1.8k★）·
+页面转场可选 <a href="https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/skyline/custom-route">微信官方自定义路由</a>（wx.router + share-element，需 Skyline）。
+企业真实 logo 未使用：商标受法律保护，未获授权前以行业图标 + 品牌色砖替代。
+</p>
+
+<script>
+// 数字滚动
+function countUp(el, to, dur) {
+  var start = performance.now();
+  function step(now) {
+    var t = Math.min(1, (now - start) / dur);
+    var e = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(to * e);
+    if (t < 1) requestAnimationFrame(step);
+  }
+  step(start);
+}
+function runCounts() {
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    countUp(el, Number(el.getAttribute('data-count')), 320);
+  });
+  countUp(document.getElementById('count'), 3672, 320);
+}
+runCounts();
+
+function replay() {
+  document.querySelectorAll('.rise, .page-enter').forEach(function (el) {
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = '';
+  });
+  runCounts();
+}
+
+// 拖拽排序（指针事件，参考 SortableJS 的落点重排模型）
+(function () {
+  var list = document.getElementById('draglist');
+  var drag = null;
+  list.addEventListener('pointerdown', function (e) {
+    var item = e.target.closest('.dragitem');
+    if (!item) return;
+    drag = { item: item, startY: e.clientY, offset: 0 };
+    item.classList.add('dragging');
+    item.setPointerCapture(e.pointerId);
+  });
+  list.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    drag.offset = e.clientY - drag.startY;
+    drag.item.style.transform = 'translateY(' + drag.offset + 'px) scale(1.02)';
+    var items = Array.prototype.slice.call(list.children);
+    var idx = items.indexOf(drag.item);
+    var h = drag.item.offsetHeight + 8;
+    var target = Math.max(0, Math.min(items.length - 1, idx + Math.round(drag.offset / h)));
+    if (target !== idx) {
+      if (target > idx) list.insertBefore(drag.item, items[target].nextSibling);
+      else list.insertBefore(drag.item, items[target]);
+      drag.startY = e.clientY;
+      drag.offset = 0;
+      drag.item.style.transform = '';
+    }
+  });
+  function end() {
+    if (!drag) return;
+    drag.item.classList.remove('dragging');
+    drag.item.style.transform = '';
+    drag = null;
+  }
+  list.addEventListener('pointerup', end);
+  list.addEventListener('pointercancel', end);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+.page {
+  padding-bottom: 96rpx;
+}
+
+/* ---------- 头部（数据卡） ---------- */
+.hero {
+  padding: 40rpx 32rpx;
+}
+
+.hero-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.logo {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 16rpx;
+  background: #12264A;
+  color: #FFFFFF;
+  font-size: 36rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.hero-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-name {
+  color: #1A1D24;
+  font-size: 48rpx;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1.5rpx;
+}
+
+.hero-meta {
+  color: #646B78;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.hero-verify {
+  margin-top: 16rpx;
+}
+
+.hero-stats {
+  display: flex;
+  margin-top: 32rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #F0EDE6;
+}
+
+.hstat {
+  flex: 1;
+}
+
+.hnum {
+  display: block;
+  color: #1A1D24;
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hlab {
+  display: block;
+  color: #646B78;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+/* ---------- 信息卡 ---------- */
+.card-info {
+  margin-top: 16rpx;
+}
+
+.intro {
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #4A515E;
+}
+
+.event-line {
+  margin-top: 24rpx;
+  background: #F0EDE6;
+  border-radius: 6rpx;
+  padding: 16rpx 24rpx;
+  display: flex;
+  align-items: center;
+}
+
+.event-line .tag {
+  margin: 0 16rpx 0 0;
+  flex-shrink: 0;
+}
+
+.el-text {
+  font-size: 24rpx;
+  color: #4A515E;
+  line-height: 1.5;
+}
+
+/* ---------- 列表卡 ---------- */
+.card {
+  margin-top: 16rpx;
+}
+
+.iv {
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0EDE6;
+}
+
+.iv:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.iv-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.iv-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1D24;
+}
+
+.iv-title {
+  font-size: 24rpx;
+  color: #646B78;
+  font-weight: 400;
+  margin-left: 8rpx;
+}
+
+.iv-bio {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+  line-height: 1.5;
+}
+
+.arrow {
+  color: #A3A8B0;
+  font-size: 36rpx;
+  margin-left: 8rpx;
+}
+
+.empty-sm {
+  text-align: center;
+  color: #646B78;
+  font-size: 24rpx;
+  padding: 32rpx 0;
+}
+
+.jb {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0EDE6;
+}
+
+.jb:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.jb-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.jb-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1D24;
+}
+
+.jb-meta {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.jb-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.jb-salary {
+  color: #1A1D24;
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.jb-sub {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.foot {
+  text-align: center;
+  font-size: 24rpx;
+  color: #646B78;
+  padding: 40rpx 32rpx;
+  line-height: 1.5;
+}

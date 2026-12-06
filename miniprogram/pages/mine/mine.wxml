@@ -1,0 +1,86 @@
+<view class="page page-enter">
+
+  <!-- 数据卡：72% 是本屏唯一锚点 -->
+  <view class="hero card-data">
+    <view class="user-row">
+      <view class="user-av">{{user.name}}</view>
+      <view class="user-main">
+        <view class="user-name">{{user.name}}</view>
+        <view class="user-meta">{{user.college}} · {{user.major}}</view>
+        <view class="user-meta">{{user.degree}} · {{user.gradYear}}</view>
+      </view>
+      <view class="st {{authStatus === 'passed' ? 'st-on' : (authStatus === 'pending' ? '' : 'st-off')}}">
+        {{authStatus === 'passed' ? '已认证' : (authStatus === 'pending' ? '审核中' : '未认证')}}
+      </view>
+    </view>
+
+    <view class="cp-box">
+      <view class="cp-head">
+        <text class="cp-label">简历完整度</text>
+        <text class="cp-num">{{completeness}}%</text>
+      </view>
+      <view class="cp-bar"><view class="cp-fill" style="width: {{completeness}}%"></view></view>
+      <view class="cp-tip" bindtap="completeResume">再补 2 项即可被企业搜到 ›</view>
+    </view>
+  </view>
+
+  <view class="stat-card">
+    <view class="sc-item">
+      <view class="sc-num">{{appliedNum}}</view>
+      <view class="sc-label">已投递</view>
+    </view>
+    <view class="sc-line"></view>
+    <view class="sc-item">
+      <view class="sc-num">{{favNum}}</view>
+      <view class="sc-label">收藏</view>
+    </view>
+    <view class="sc-line"></view>
+    <view class="sc-item">
+      <view class="sc-num">{{joinedNum}}</view>
+      <view class="sc-label">已报名场次</view>
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="load-err" bindtap="retryLoad">{{error}} · 点击重试</view>
+
+  <view class="auth-card" bindtap="goAuth">
+    <view class="ac-main">
+      <view class="ac-title">学籍认证</view>
+      <view class="ac-desc">{{authDesc}}</view>
+    </view>
+    <view class="ac-btn {{authStatus === 'passed' ? 'ac-btn-done' : ''}}">
+      {{authStatus === 'passed' ? '已认证' : (authStatus === 'pending' ? '审核中' : '去认证')}}
+    </view>
+  </view>
+
+  <view class="auth-card" bindtap="goBiz">
+    <view class="ac-main">
+      <view class="ac-title">{{isCompany ? '企业工作台' : '我是企业'}}</view>
+      <view class="ac-desc">{{isCompany ? '岗位 · 候选人 · 数据' : '认领校方名单里的企业主页后开始招聘'}}</view>
+    </view>
+    <view class="ac-btn ac-btn-line">{{isCompany ? '进入' : '认领'}}</view>
+  </view>
+
+  <view class="menu-card">
+    <view wx:for="{{menus}}" wx:key="key" class="menu" data-key="{{item.key}}" bindtap="onMenu">
+      <view class="menu-main">
+        <view class="menu-label">{{item.label}}</view>
+        <view class="menu-desc">{{item.desc}}</view>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu-card">
+    <view class="menu" bindtap="showMetric">
+      <view class="menu-main">
+        <view class="menu-label">平台数据口径说明</view>
+        <view class="menu-desc">每个数字是怎么算出来的</view>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="foot">狮山直聘 · 华中农业大学校招平台\n学生端永久免费，不为企业导流卖简历</view>
+
+</view>

@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/job/job",
+    "pages/interviewer/interviewer",
+    "pages/company/company",
+    "pages/events/events",
+    "pages/message/message",
+    "pages/mine/mine",
+    "pages/applications/applications",
+    "pages/auth/auth",
+    "pages/biz/biz",
+    "pages/job-edit/job-edit",
+    "pages/claim/claim",
+    "pages/candidate/candidate"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "狮山直聘",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F5F0",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#646B78",
+    "selectedColor": "#1D4E89",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "职位"
+      },
+      {
+        "pagePath": "pages/events/events",
+        "text": "宣讲会"
+      },
+      {
+        "pagePath": "pages/message/message",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,133 @@
+.page {
+  padding-bottom: calc(106rpx + env(safe-area-inset-bottom) + 40rpx);
+}
+
+.tabs {
+  display: flex;
+  background: #FFFFFF;
+  padding: 0 32rpx;
+  border-bottom: 1rpx solid #E7E3DA;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #646B78;
+  height: 96rpx;
+  line-height: 96rpx;
+  position: relative;
+}
+
+.tab-on {
+  color: #1A1D24;
+  font-weight: 600;
+}
+
+.tab-on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 64rpx;
+  height: 4rpx;
+  background: #1A1D24;
+  transform: translateX(-50%);
+}
+
+/* 行高 ≥120rpx */
+.msg {
+  display: flex;
+  align-items: flex-start;
+  background: #FFFFFF;
+  min-height: 120rpx;
+  box-sizing: border-box;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #F0EDE6;
+}
+
+.msg-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  background: #F0EDE6;
+  color: #646B78;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.mi-invite,
+.mi-flow {
+  background: #12264A;
+  color: #FFFFFF;
+}
+
+.mi-notice {
+  background: #F0EDE6;
+  color: #646B78;
+}
+
+.hint {
+  text-align: center;
+  color: #646B78;
+  font-size: 24rpx;
+  padding: 40rpx 0;
+}
+
+.msg-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.msg-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1A1D24;
+}
+
+/* 未读点 8rpx，全站唯一实心强调色 */
+.dot-unread {
+  display: inline-block;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #1D4E89;
+  margin-right: 8rpx;
+  vertical-align: middle;
+}
+
+.msg-desc {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+  line-height: 1.5;
+}
+
+.msg-time {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.empty {
+  padding: 96rpx 32rpx;
+  text-align: center;
+  color: #646B78;
+  font-size: 24rpx;
+}
+
+.foot {
+  text-align: center;
+  font-size: 24rpx;
+  color: #646B78;
+  padding: 40rpx 32rpx;
+}

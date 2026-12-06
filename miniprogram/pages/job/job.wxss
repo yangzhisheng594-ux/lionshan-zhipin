@@ -1,0 +1,464 @@
+.page {
+  padding-bottom: 96rpx;
+}
+
+/* ---------- 头部（数据卡） ---------- */
+.head {
+  padding: 40rpx 32rpx;
+}
+
+.head-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.head-title {
+  color: #1A1D24;
+  font-size: 48rpx;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1.5rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.head-title-row .tag-hot {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.head-salary {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: baseline;
+}
+
+.sal-main {
+  color: #1A1D24;
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.sal-tail {
+  color: #646B78;
+  font-size: 24rpx;
+  margin-left: 8rpx;
+}
+
+.head-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.head-stat {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #646B78;
+  line-height: 1.5;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0EDE6;
+}
+
+.hl {
+  color: #1A1D24;
+  font-size: 30rpx;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1rpx;
+  margin: 0 8rpx;
+}
+
+.sep {
+  margin: 0 8rpx;
+  color: #A3A8B0;
+}
+
+/* ---------- 企业 ---------- */
+.company-card {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.company-card .logo {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 16rpx;
+  font-size: 36rpx;
+  margin-right: 24rpx;
+}
+
+.cc-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.cc-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1D24;
+  max-width: 360rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cc-name-row .st {
+  margin-left: 8rpx;
+  flex-shrink: 0;
+}
+
+.cc-meta {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.cc-arrow {
+  color: #A3A8B0;
+  font-size: 36rpx;
+  margin-left: 8rpx;
+}
+
+/* ---------- 段落 ---------- */
+.card {
+  margin-top: 16rpx;
+}
+
+.para {
+  display: flex;
+  margin-bottom: 24rpx;
+  align-items: flex-start;
+}
+
+.para:last-child {
+  margin-bottom: 0;
+}
+
+.dot {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 6rpx;
+  background: #F0EDE6;
+  color: #646B78;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  margin-top: 6rpx;
+}
+
+.para-text {
+  flex: 1;
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #4A515E;
+}
+
+.perk-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* ---------- 面试官 ---------- */
+.iv-card {
+  margin-top: 16rpx;
+}
+
+.iv-head {
+  margin-bottom: 16rpx;
+}
+
+.iv-head .section-title {
+  margin-bottom: 0;
+}
+
+.iv-head-note {
+  font-size: 24rpx;
+  color: #646B78;
+}
+
+.iv-list {
+  margin-top: 8rpx;
+}
+
+.iv {
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0EDE6;
+}
+
+.iv:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.iv-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  font-size: 36rpx;
+  margin-right: 24rpx;
+}
+
+.iv-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.iv-name-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.iv-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1D24;
+}
+
+.iv-title {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-left: 8rpx;
+}
+
+.iv-bio {
+  font-size: 30rpx;
+  color: #4A515E;
+  line-height: 1.8;
+  margin-top: 8rpx;
+}
+
+.iv-tags {
+  margin-top: 16rpx;
+}
+
+.iv-arrow {
+  color: #A3A8B0;
+  font-size: 36rpx;
+  margin-left: 8rpx;
+}
+
+/* ---------- 宣讲会 ---------- */
+.event-card {
+  display: flex;
+  align-items: center;
+}
+
+.ec-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.ec-tag {
+  margin-bottom: 8rpx;
+}
+
+.ec-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1D24;
+  line-height: 1.5;
+}
+
+.ec-meta {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.ec-btn {
+  width: 144rpx;
+  height: 64rpx;
+  border-radius: 6rpx;
+  background: #1A1D24;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+/* ---------- 须知（信息卡） ---------- */
+.card-info {
+  margin-top: 16rpx;
+}
+
+.notice-text {
+  font-size: 30rpx;
+  color: #4A515E;
+  line-height: 1.8;
+}
+
+/* ---------- 底部操作条 ---------- */
+.bottom-space {
+  height: calc(128rpx + env(safe-area-inset-bottom));
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  border-top: 1rpx solid #E7E3DA;
+  padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+}
+
+/* 热区 88 见方 */
+.bb-icon {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bb-share {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1.2;
+  font-size: inherit;
+  color: inherit;
+}
+
+.bb-share::after {
+  border: none;
+}
+
+.bb-icon-glyph {
+  font-size: 36rpx;
+  color: #646B78;
+  line-height: 1.1;
+}
+
+.bb-icon-on {
+  color: #1A1D24;
+}
+
+.bb-icon-text {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.bb-apply {
+  flex: 1;
+  height: 96rpx;
+  border-radius: 16rpx;
+  background: #1A1D24;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16rpx;
+}
+
+.bb-apply-done {
+  background: #F0EDE6;
+  color: #646B78;
+}
+
+/* ---------- 授权弹窗 ---------- */
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(17, 19, 21, 0.35);
+  z-index: 90;
+}
+
+.auth-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  border-radius: 16rpx 16rpx 0 0;
+  padding: 32rpx 32rpx 0;
+  z-index: 100;
+}
+
+.auth-title {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.auth-sub {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.auth-list {
+  margin-top: 24rpx;
+  background: #F0EDE6;
+  border-radius: 16rpx;
+  padding: 16rpx 24rpx;
+}
+
+.auth-item {
+  font-size: 30rpx;
+  color: #4A515E;
+  padding: 8rpx 0;
+  display: flex;
+  align-items: center;
+  line-height: 1.5;
+}
+
+.auth-item-off {
+  color: #646B78;
+}
+
+.auth-ok {
+  color: #1D4E89;
+  font-size: 24rpx;
+  margin-right: 16rpx;
+}
+
+.auth-no {
+  color: #A3A8B0;
+  font-size: 24rpx;
+  margin-right: 16rpx;
+}
+
+.auth-actions {
+  display: flex;
+  margin-top: 32rpx;
+}
+
+.auth-btn {
+  flex: 1;
+  height: 96rpx;
+  font-size: 30rpx;
+}
+
+.auth-btn:first-child {
+  margin-right: 16rpx;
+  flex: 0 0 200rpx;
+}

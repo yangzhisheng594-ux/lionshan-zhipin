@@ -1,0 +1,26 @@
+<view class="page page-enter">
+
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="*this" class="tab {{tab === index ? 'tab-on' : ''}}"
+          data-i="{{index}}" bindtap="switchTab">{{item}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="hint">加载中…</view>
+
+  <view wx:for="{{list}}" wx:key="id" class="msg"
+        data-job="{{item.jobId}}" data-type="{{item.type}}" bindtap="onTapItem">
+    <view class="msg-icon {{item.type === 'progress' ? 'mi-flow' : 'mi-notice'}}">{{item.icon}}</view>
+    <view class="msg-main">
+      <view class="msg-title">
+        <text wx:if="{{item.unread}}" class="dot-unread"></text>{{item.title}}
+      </view>
+      <view class="msg-desc">{{item.desc}}</view>
+    </view>
+    <view class="msg-time">{{item.time}}</view>
+  </view>
+
+  <view wx:if="{{!loading && list.length === 0}}" class="empty">暂无消息</view>
+
+  <view class="foot">企业查看简历、发起面试都会在这里通知你</view>
+
+</view>

@@ -1,0 +1,41 @@
+.sc {
+  position: relative;
+  overflow: hidden;
+}
+
+.sc-body {
+  position: relative;
+  z-index: 2;
+  background: #FFFFFF;
+  will-change: transform;
+}
+
+.sc-actions {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  z-index: 1;
+}
+
+.sc-btn {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #1A1D24;
+  background: #F0EDE6;
+}
+
+.sc-btn-primary {
+  background: #1D4E89;
+  color: #FFFFFF;
+}
+
+.sc-btn-danger {
+  background: #B93A2A;
+  color: #FFFFFF;
+}

@@ -1,0 +1,270 @@
+.page {
+  padding-bottom: calc(106rpx + env(safe-area-inset-bottom) + 40rpx);
+}
+
+/* ---------- 头部（数据卡） ---------- */
+.hero {
+  padding: 40rpx 32rpx;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+}
+
+.user-av {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 16rpx;
+  background: #12264A;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+  text-align: center;
+  line-height: 1.15;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+}
+
+.user-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.user-name {
+  color: #1A1D24;
+  font-size: 48rpx;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1.5rpx;
+}
+
+.user-meta {
+  color: #646B78;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.user-row .st {
+  flex-shrink: 0;
+}
+
+/* ---------- 简历完整度：72% 是全屏唯一锚点 ---------- */
+.cp-box {
+  margin-top: 32rpx;
+}
+
+.cp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cp-label {
+  color: #646B78;
+  font-size: 24rpx;
+}
+
+.cp-num {
+  color: #1A1D24;
+  font-size: 72rpx;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1.5rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-bar {
+  height: 6rpx;
+  background: #E7E3DA;
+  margin-top: 16rpx;
+  overflow: hidden;
+}
+
+.cp-fill {
+  height: 6rpx;
+  background: #1A1D24;
+}
+
+.cp-tip {
+  color: #646B78;
+  font-size: 24rpx;
+  margin-top: 16rpx;
+  line-height: 1.4;
+}
+
+/* ---------- 统计卡（列表卡，36/700 不与 72% 抢） ---------- */
+.stat-card {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1rpx solid #E7E3DA;
+  border-radius: 16rpx;
+  margin: 16rpx 32rpx 0;
+  padding: 24rpx 0;
+}
+
+.sc-item {
+  flex: 1;
+  text-align: center;
+}
+
+.sc-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A1D24;
+  line-height: 1;
+  letter-spacing: -1rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-label {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.sc-line {
+  width: 1rpx;
+  height: 40rpx;
+  background: #E7E3DA;
+  flex-shrink: 0;
+}
+
+.load-err {
+  margin: 16rpx 32rpx 0;
+  padding: 16rpx 24rpx;
+  border: 1rpx solid #B93A2A;
+  border-radius: 16rpx;
+  color: #B93A2A;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+/* ---------- 认证 / 企业入口（列表卡 + 64 高按钮） ---------- */
+.auth-card {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1rpx solid #E7E3DA;
+  border-radius: 16rpx;
+  margin: 16rpx 32rpx 0;
+  padding: 24rpx 32rpx;
+  min-height: 104rpx;
+  box-sizing: border-box;
+}
+
+.ac-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.ac-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1D24;
+  line-height: 1.4;
+}
+
+.ac-desc {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.ac-btn {
+  flex-shrink: 0;
+  height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: 6rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+  background: #1A1D24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-btn-done {
+  background: #F0EDE6;
+  color: #646B78;
+}
+
+.ac-btn-line {
+  background: #FFFFFF;
+  color: #1A1D24;
+  border: 1rpx solid #1A1D24;
+}
+
+/* ---------- 菜单组（行高 104，分隔线左右内缩 32） ---------- */
+.menu-card {
+  background: #FFFFFF;
+  border: 1rpx solid #E7E3DA;
+  border-radius: 16rpx;
+  margin: 16rpx 32rpx 0;
+  overflow: hidden;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  min-height: 104rpx;
+  box-sizing: border-box;
+  padding: 24rpx 32rpx;
+  position: relative;
+}
+
+.menu::after {
+  content: "";
+  position: absolute;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: 0;
+  height: 1rpx;
+  background: #F0EDE6;
+}
+
+.menu:last-child::after {
+  display: none;
+}
+
+.menu-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.menu-label {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1D24;
+  line-height: 1.4;
+}
+
+.menu-desc {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.menu-arrow {
+  color: #A3A8B0;
+  font-size: 36rpx;
+}
+
+.foot {
+  text-align: center;
+  font-size: 24rpx;
+  color: #646B78;
+  padding: 40rpx 32rpx;
+  line-height: 1.8;
+  white-space: pre-line;
+}

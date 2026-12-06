@@ -1,0 +1,59 @@
+<view class="page page-enter" wx:if="{{company}}">
+
+  <view class="hero card-data">
+    <view class="hero-row">
+      <view class="logo logo-lg"><image class="logo-ico" src="{{company.logoIcon}}" mode="aspectFit" /></view>
+      <view class="hero-main">
+        <view class="hero-name">{{company.name}}</view>
+        <view class="hero-meta">{{company.industry}} · {{company.nature}} · {{company.scale}}</view>
+        <view class="hero-verify st st-on" wx:if="{{company.verified}}">已核验</view>
+      </view>
+    </view>
+    <view class="hero-stats">
+      <view class="hstat"><text class="hnum">{{jobs.length}}</text><text class="hlab">在招岗位</text></view>
+      <view class="hstat"><text class="hnum">{{ivs.length}}</text><text class="hlab">露脸面试官</text></view>
+      <view class="hstat"><text class="hnum">{{company.jobsCount}}</text><text class="hlab">华农计划招聘</text></view>
+    </view>
+  </view>
+
+  <!-- 信息卡（本屏唯一）：企业一句话介绍 -->
+  <view class="card-info">
+    <view class="section-title">企业介绍</view>
+    <view class="intro">{{company.intro}}</view>
+    <view class="event-line" wx:if="{{company.event}}">
+      <text class="tag">场次</text>
+      <text class="el-text">{{company.event}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">面试官</view>
+    <view wx:for="{{ivs}}" wx:key="id" class="iv" data-id="{{item.id}}" bindtap="goInterviewer">
+      <view class="avatar">{{item.avatar}}</view>
+      <view class="iv-main">
+        <view class="iv-name">{{item.name}} <text class="iv-title">{{item.title}}</text></view>
+        <view class="iv-bio">{{item.prefer}}</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view wx:if="{{ivs.length === 0}}" class="empty-sm">该企业暂未提交面试官信息</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">在招岗位</view>
+    <view wx:for="{{jobs}}" wx:key="id" class="jb" data-id="{{item.id}}" bindtap="goJob">
+      <view class="jb-main">
+        <view class="jb-title">{{item.title}}</view>
+        <view class="jb-meta">{{item.city}} · {{item.degree}} · {{item.gradYear}}</view>
+      </view>
+      <view class="jb-right">
+        <view class="jb-salary">{{item.salaryMain}}</view>
+        <view class="jb-sub">{{item.stats.view}} 人看过</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="foot">企业信息由企业提供并经平台核验 · 举报虚假招聘请点右上角</view>
+
+</view>

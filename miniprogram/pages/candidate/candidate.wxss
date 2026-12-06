@@ -1,0 +1,164 @@
+.page {
+  padding-bottom: 96rpx;
+}
+
+.state {
+  text-align: center;
+  color: #646B78;
+  font-size: 24rpx;
+  padding: 40rpx 32rpx;
+}
+
+.state-err {
+  margin: 16rpx 32rpx 0;
+  padding: 16rpx 24rpx;
+  border: 1rpx solid #B93A2A;
+  border-radius: 16rpx;
+  color: #B93A2A;
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ---------- 头部（数据卡） ---------- */
+.head {
+  padding: 40rpx 32rpx;
+}
+
+.head-row {
+  display: flex;
+  align-items: center;
+}
+
+.av {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 16rpx;
+  background: #12264A;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.head-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.name {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A1D24;
+  line-height: 1.25;
+  letter-spacing: -1.5rpx;
+}
+
+.meta {
+  font-size: 24rpx;
+  color: #646B78;
+  margin-top: 8rpx;
+}
+
+.head-row .st {
+  flex-shrink: 0;
+}
+
+.kv {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.k {
+  font-size: 24rpx;
+  color: #646B78;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.v {
+  font-size: 24rpx;
+  color: #1A1D24;
+  font-weight: 500;
+  text-align: right;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+/* ---------- 信息卡 ---------- */
+.card-info {
+  margin-top: 16rpx;
+}
+
+.card-info .section-title {
+  margin-bottom: 8rpx;
+}
+
+.card-info .kv {
+  margin-top: 16rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F0EDE6;
+}
+
+.card-info .kv:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.snap-empty {
+  font-size: 24rpx;
+  color: #646B78;
+  line-height: 1.5;
+  padding: 16rpx 0;
+}
+
+/* ---------- 底部四按钮 ---------- */
+.bottom-space {
+  height: calc(128rpx + env(safe-area-inset-bottom));
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  border-top: 1rpx solid #E7E3DA;
+  padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+}
+
+.bb-btn {
+  flex: 1;
+  height: 88rpx;
+  margin-right: 16rpx;
+  border: 1rpx solid #E7E3DA;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #1A1D24;
+}
+
+.bb-btn:last-child {
+  margin-right: 0;
+}
+
+.bb-btn-main {
+  background: #1A1D24;
+  border-color: #1A1D24;
+  color: #FFFFFF;
+  font-weight: 600;
+}
