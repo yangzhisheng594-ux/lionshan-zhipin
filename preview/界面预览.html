@@ -34,7 +34,18 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
 .item{width:392px}
 .cap{font-size:12px;color:var(--sub);margin-bottom:8px}
 .cap b{color:var(--ink)}
-.phone{width:375px;height:667px;background:var(--bg);border-radius:26px;overflow:hidden;position:relative;box-shadow:0 18px 50px rgba(18,38,74,.18);display:flex;flex-direction:column}
+.phone{width:375px;height:667px;background:var(--bg);border-radius:26px;overflow:hidden;position:relative;box-shadow:0 18px 46px rgba(43,39,36,.16);display:flex;flex-direction:column}
+/* iOS 状态栏 · 24px */
+.statusbar{height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 22px;background:var(--bg)}
+.sb-t{font-family:var(--font-num);font-size:12px;font-weight:600;letter-spacing:.2px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sb-r{display:flex;align-items:center;gap:5px;color:var(--ink)}
+.sb-sig{display:flex;align-items:flex-end;gap:2px;height:9px}
+.sb-sig s{width:3px;background:currentColor;border-radius:1px}
+.sb-sig s:nth-child(1){height:3px}.sb-sig s:nth-child(2){height:5px}.sb-sig s:nth-child(3){height:7px}.sb-sig s:nth-child(4){height:9px}
+.sb-wifi{width:13px;height:10px;display:block}
+.sb-bat{width:18px;height:9px;border:1px solid currentColor;border-radius:2px;position:relative;display:block;opacity:.9}
+.sb-bat::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:11px;background:currentColor;border-radius:1px}
+.sb-bat::before{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:currentColor;border-radius:0 1px 1px 0}
 .nav{height:44px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
 .body{flex:1;overflow:hidden;position:relative}
 .tabbar{height:53px;background:#fff;border-top:1px solid var(--line);display:flex}
@@ -251,6 +262,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
   <div class="item">
     <div class="cap"><b>① 职位首页</b> · 深色数据带 + 图标 logo + 琥珀薪资 + 3 张完整卡</div>
     <div class="phone">
+<div class="statusbar"><span class="sb-t">9:41</span><span class="sb-r"><i class="sb-sig"><s></s><s></s><s></s><s></s></i><svg class="sb-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.2a1.15 1.15 0 100-2.3 1.15 1.15 0 000 2.3zM3.35 6.55a6.6 6.6 0 019.3 0l-1.32 1.33a4.72 4.72 0 00-6.66 0L3.35 6.55zM.62 3.82a10.34 10.34 0 0114.76 0L14.06 5.14a8.46 8.46 0 00-12.12 0L.62 3.82z" fill="currentColor"/></svg><span class="sb-bat"></span></span></div>
       <div class="nav">狮山直聘</div>
       <div class="body page-enter">
         <div class="band">
@@ -334,6 +346,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
   <div class="item">
     <div class="cap"><b>② 岗位详情</b> · 面试官信息卡（品牌浅底 + 左竖条）+ 品牌色主按钮</div>
     <div class="phone">
+<div class="statusbar"><span class="sb-t">9:41</span><span class="sb-r"><i class="sb-sig"><s></s><s></s><s></s><s></s></i><svg class="sb-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.2a1.15 1.15 0 100-2.3 1.15 1.15 0 000 2.3zM3.35 6.55a6.6 6.6 0 019.3 0l-1.32 1.33a4.72 4.72 0 00-6.66 0L3.35 6.55zM.62 3.82a10.34 10.34 0 0114.76 0L14.06 5.14a8.46 8.46 0 00-12.12 0L.62 3.82z" fill="currentColor"/></svg><span class="sb-bat"></span></span></div>
       <div class="nav">职位详情</div>
       <div class="body page-enter">
         <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:16px">
@@ -363,6 +376,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
   <div class="item">
     <div class="cap"><b>③ 面试官</b> · 品牌浅底头像 + 「我会怎么看你」信息卡</div>
     <div class="phone">
+<div class="statusbar"><span class="sb-t">9:41</span><span class="sb-r"><i class="sb-sig"><s></s><s></s><s></s><s></s></i><svg class="sb-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.2a1.15 1.15 0 100-2.3 1.15 1.15 0 000 2.3zM3.35 6.55a6.6 6.6 0 019.3 0l-1.32 1.33a4.72 4.72 0 00-6.66 0L3.35 6.55zM.62 3.82a10.34 10.34 0 0114.76 0L14.06 5.14a8.46 8.46 0 00-12.12 0L.62 3.82z" fill="currentColor"/></svg><span class="sb-bat"></span></span></div>
       <div class="nav">面试官</div>
       <div class="body page-enter">
         <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:20px 16px;text-align:center">
@@ -381,6 +395,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
   <div class="item">
     <div class="cap"><b>④ 宣讲会</b> · 日期品牌色 + 报名按钮</div>
     <div class="phone">
+<div class="statusbar"><span class="sb-t">9:41</span><span class="sb-r"><i class="sb-sig"><s></s><s></s><s></s><s></s></i><svg class="sb-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.2a1.15 1.15 0 100-2.3 1.15 1.15 0 000 2.3zM3.35 6.55a6.6 6.6 0 019.3 0l-1.32 1.33a4.72 4.72 0 00-6.66 0L3.35 6.55zM.62 3.82a10.34 10.34 0 0114.76 0L14.06 5.14a8.46 8.46 0 00-12.12 0L.62 3.82z" fill="currentColor"/></svg><span class="sb-bat"></span></span></div>
       <div class="nav">宣讲会</div>
       <div class="body page-enter">
         <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:16px">
@@ -410,6 +425,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
   <div class="item">
     <div class="cap"><b>⑤ 投递进展</b> · 深色汇总 + 左滑操作（点卡片试试）</div>
     <div class="phone">
+<div class="statusbar"><span class="sb-t">9:41</span><span class="sb-r"><i class="sb-sig"><s></s><s></s><s></s><s></s></i><svg class="sb-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.2a1.15 1.15 0 100-2.3 1.15 1.15 0 000 2.3zM3.35 6.55a6.6 6.6 0 019.3 0l-1.32 1.33a4.72 4.72 0 00-6.66 0L3.35 6.55zM.62 3.82a10.34 10.34 0 0114.76 0L14.06 5.14a8.46 8.46 0 00-12.12 0L.62 3.82z" fill="currentColor"/></svg><span class="sb-bat"></span></span></div>
       <div class="nav">投递进展</div>
       <div class="body page-enter">
         <div class="dark-sum">
@@ -446,6 +462,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
   <div class="item">
     <div class="cap"><b>⑥ 我的</b> · 72% 唯一锚点 + 品牌色认证卡</div>
     <div class="phone">
+<div class="statusbar"><span class="sb-t">9:41</span><span class="sb-r"><i class="sb-sig"><s></s><s></s><s></s><s></s></i><svg class="sb-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.2a1.15 1.15 0 100-2.3 1.15 1.15 0 000 2.3zM3.35 6.55a6.6 6.6 0 019.3 0l-1.32 1.33a4.72 4.72 0 00-6.66 0L3.35 6.55zM.62 3.82a10.34 10.34 0 0114.76 0L14.06 5.14a8.46 8.46 0 00-12.12 0L.62 3.82z" fill="currentColor"/></svg><span class="sb-bat"></span></span></div>
       <div class="nav">我的</div>
       <div class="body page-enter">
         <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:16px">
@@ -473,6 +490,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
   <div class="item">
     <div class="cap"><b>⑦ 企业工作台</b> · 拖拽排序（可拖）+ 候选人左滑标记</div>
     <div class="phone">
+<div class="statusbar"><span class="sb-t">9:41</span><span class="sb-r"><i class="sb-sig"><s></s><s></s><s></s><s></s></i><svg class="sb-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.2a1.15 1.15 0 100-2.3 1.15 1.15 0 000 2.3zM3.35 6.55a6.6 6.6 0 019.3 0l-1.32 1.33a4.72 4.72 0 00-6.66 0L3.35 6.55zM.62 3.82a10.34 10.34 0 0114.76 0L14.06 5.14a8.46 8.46 0 00-12.12 0L.62 3.82z" fill="currentColor"/></svg><span class="sb-bat"></span></span></div>
       <div class="nav">企业工作台</div>
       <div class="body page-enter">
         <div style="background:var(--brand-050);border-bottom:1px solid var(--brand-200);padding:16px">
