@@ -4,7 +4,7 @@
 
 .state {
   text-align: center;
-  color: #646B78;
+  color: #7A7369;
   font-size: 24rpx;
   padding: 40rpx 32rpx;
 }
@@ -12,9 +12,9 @@
 .state-err {
   margin: 16rpx 32rpx 0;
   padding: 16rpx 24rpx;
-  border: 1rpx solid #B93A2A;
+  border: 1rpx solid #C2341C;
   border-radius: 16rpx;
-  color: #B93A2A;
+  color: #C2341C;
   font-size: 24rpx;
   text-align: center;
   line-height: 1.5;
@@ -34,7 +34,7 @@
   width: 96rpx;
   height: 96rpx;
   border-radius: 16rpx;
-  background: #12264A;
+  background: #2B2724;
   color: #FFFFFF;
   font-size: 30rpx;
   display: flex;
@@ -55,14 +55,14 @@
 .name {
   font-size: 48rpx;
   font-weight: 700;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.25;
   letter-spacing: -1.5rpx;
 }
 
 .meta {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
@@ -79,14 +79,14 @@
 
 .k {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   flex-shrink: 0;
   margin-right: 16rpx;
 }
 
 .v {
   font-size: 24rpx;
-  color: #1A1D24;
+  color: #201E1C;
   font-weight: 500;
   text-align: right;
   flex: 1;
@@ -106,7 +106,7 @@
 .card-info .kv {
   margin-top: 16rpx;
   padding-bottom: 16rpx;
-  border-bottom: 1rpx solid #F0EDE6;
+  border-bottom: 1rpx solid #F6F1E8;
 }
 
 .card-info .kv:last-child {
@@ -116,7 +116,7 @@
 
 .snap-empty {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   line-height: 1.5;
   padding: 16rpx 0;
 }
@@ -132,7 +132,7 @@
   right: 0;
   bottom: 0;
   background: #FFFFFF;
-  border-top: 1rpx solid #E7E3DA;
+  border-top: 1rpx solid #EFE9DF;
   padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
@@ -142,14 +142,14 @@
   flex: 1;
   height: 88rpx;
   margin-right: 16rpx;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 16rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24rpx;
   font-weight: 500;
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 .bb-btn:last-child {
@@ -157,8 +157,8 @@
 }
 
 .bb-btn-main {
-  background: #1A1D24;
-  border-color: #1A1D24;
+  background: #201E1C;
+  border-color: #201E1C;
   color: #FFFFFF;
   font-weight: 600;
 }

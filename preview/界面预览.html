@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>狮山直聘 · 界面预览 v5</title>
+<title>狮山直聘 · 界面预览 v6</title>
 <style>
 :root{
-  --ink:#1A1D24; --body:#4A515E; --sub:#646B78; --hint:#A3A8B0;
-  --line:#E7E3DA; --fill:#F0EDE6; --bg:#F7F5F0; --surface:#fff;
-  --brand-900:#12264A; --brand-700:#1B3A6B; --brand-600:#1D4E89; --brand-500:#3E6FB0;
-  --brand-200:#C3D3E8; --brand-100:#E4EBF4; --brand-050:#F2F5F9;
-  --brass-700:#8A6A1F; --brass-500:#C29A3C; --brass-200:#E8D7B0; --brass-100:#F7EEDC;
-  --seal:#B93A2A; --seal-bg:#FBF0EC; --seal-line:#F0D5CC;
+  --ink:#201E1C; --body:#57524B; --sub:#7A7369; --hint:#B4ADA3;
+  --line:#EFE9DF; --fill:#F6F1E8; --bg:#FBF8F3; --surface:#fff;
+  --brand-900:#2B2724; --brand-700:#B52C17; --brand-600:#D4381F; --brand-500:#FF8A6B;
+  --brand-200:#FFC9B8; --brand-100:#FFE9E2; --brand-050:#FFF6F2;
+  --brass-700:#9A6B14; --brass-500:#D9A441; --brass-200:#F0DDB5; --brass-100:#FBF2DF;
+  --seal:#C2341C; --seal-bg:#FDF0EE; --seal-line:#F6D2CB;
   --font-serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","STZhongsong","SimSun",serif;
   --font-sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
   --font-num:"DIN Alternate","SF Pro Display","Roboto","Helvetica Neue",Arial,sans-serif;
@@ -19,7 +19,7 @@
   --ease-out:cubic-bezier(.22,1,.36,1); --ease-spring:cubic-bezier(.32,.72,0,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#E8E4DB;font-family:var(--font-sans);color:var(--ink);padding:28px}
+body{background:#F1ECE3;font-family:var(--font-sans);color:var(--ink);padding:28px}
 /* 字体三族：标题衬线 / 正文黑体 / 数字等宽 */
 h1,.h1,.sec-title,.sec,.evcard-t,.nav,.state-title,.sheet-title{font-family:var(--font-serif)}
 .bs-num,.sal-num,.sal-unit,.evcard-d,.jc-apply-n,.sum-n,.cell-n,.count,.demo-num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
@@ -51,7 +51,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
 .bs-num{font-size:18px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .bs-label{font-size:12px;color:var(--brand-200);margin-left:4px}
 .bs-line{width:1px;height:20px;background:rgba(255,255,255,.18)}
-.band-pill{flex-shrink:0;margin-left:8px;height:24px;padding:0 8px 0 6px;border-radius:12px;background:rgba(194,154,60,.16);border:1px solid rgba(194,154,60,.45);display:flex;align-items:center;font-size:12px;color:#E8C97A;gap:4px}
+.band-pill{flex-shrink:0;margin-left:8px;height:24px;padding:0 8px 0 6px;border-radius:12px;background:rgba(194,154,60,.16);border:1px solid rgba(194,154,60,.45);display:flex;align-items:center;font-size:12px;color:#F2C66D;gap:4px}
 .band-pill svg{width:14px;height:14px}
 
 /* 搜索 + 筛选 */
@@ -76,7 +76,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
 .jc-main{flex:1;min-width:0}
 .jc-title-row{display:flex;align-items:center}
 .jc-title{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag-hot{display:inline-block;height:20px;line-height:19px;padding:0 7px;border:1px solid #E8D7B0;border-radius:3px;background:var(--brass-100);color:var(--brass-700);font-size:12px;font-weight:600;margin-left:4px;flex-shrink:0}
+.tag-hot{display:inline-block;height:20px;line-height:19px;padding:0 7px;border:1px solid #F0DDB5;border-radius:3px;background:var(--brass-100);color:var(--brass-700);font-size:12px;font-weight:600;margin-left:4px;flex-shrink:0}
 .jc-company{display:flex;align-items:center;margin-top:4px}
 .jc-cname{font-size:12px;color:var(--sub);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st{display:inline-block;height:22px;line-height:21px;padding:0 8px;border:1px solid var(--line);border-radius:3px;font-size:12px;font-weight:500;color:var(--sub);white-space:nowrap}
@@ -130,9 +130,9 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
 .tab.on{color:var(--ink);font-weight:500}
 .tab.on::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--brand-600)}
 .steps{display:flex;align-items:center;margin-top:12px}
-.dot{width:5px;height:5px;border-radius:50%;background:#E7E3DA}
+.dot{width:5px;height:5px;border-radius:50%;background:#EFE9DF}
 .dot.on{background:var(--brand-600)}
-.sbar{flex:1;height:1.5px;background:#E7E3DA}
+.sbar{flex:1;height:1.5px;background:#EFE9DF}
 .sbar.on{background:var(--brand-600)}
 .steplab{font-size:12px;color:var(--sub);margin-top:4px}
 .bar-track{height:4px;background:var(--fill);border-radius:2px;overflow:hidden;flex:1}
@@ -145,7 +145,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
 /* 左滑 */
 .swipe{position:relative;overflow:hidden;margin:0 16px 8px}
 .swipe-body{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;position:relative;z-index:2;transition:transform var(--dur-3) var(--ease-spring);cursor:pointer}
-.swipe-acts{position:absolute;right:0;top:0;bottom:0;display:flex;z-index:1}
+.swipe-acts{position:absolute;right:0;top:0;bottom:0;display:flex;z-index:1;border-radius:0 8px 8px 0;overflow:hidden}
 .swipe-act{width:80px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;background:var(--fill);color:var(--ink)}
 .swipe-act.pri{background:var(--brand-600);color:#fff}
 .swipe.open .swipe-body{transform:translateX(-160px)}
@@ -171,7 +171,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
 .sheetdemo .mask{position:absolute;inset:0;background:rgba(18,38,74,.45);animation:maskIn var(--dur-2) linear both}
 .sheetdemo .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;padding:12px;font-size:12px;animation:sheetIn var(--dur-3) var(--ease-spring) both;box-shadow:0 -4px 16px rgba(18,38,74,.12)}
 .count{font-size:36px;font-weight:700;color:var(--brand-600);font-variant-numeric:tabular-nums;line-height:1}
-.sk{height:10px;border-radius:4px;background:#E7E3DA;animation:skBreath 1.4s linear infinite;margin-bottom:6px}
+.sk{height:10px;border-radius:4px;background:#EFE9DF;animation:skBreath 1.4s linear infinite;margin-bottom:6px}
 .src{font-size:12px;color:var(--sub);line-height:1.9;max-width:1180px}
 .src b{color:var(--ink)}
 .src a{color:var(--brand-600);text-decoration:none}
@@ -189,19 +189,20 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
 </style>
 </head>
 <body>
-<h1>狮山直聘 · 界面预览 v5</h1>
-<p class="lead">v5 只解决两件事：<b>字体被设计过</b>（标题宋体 / 正文黑体 / 数字 DIN 等宽三族，字重、行高、字距逐档定死）；<b>配色有校园身份</b>（纸白暖底 + 学院深蓝给 B 端严肃感 + 朱砂红榜 + 徽章金给钱和热度，零绿）。</p>
+<h1>狮山直聘 · 界面预览 v6</h1>
+<p class="lead">v6：v5 的学院深蓝太硬太冷，不像给大学生用的产品。改为<b>奶油暖底 + 珊瑚朱主色（年轻、活泼）+ 暖墨深块（高级）+ 徽章金（钱与热度）</b>，零绿零冷蓝。字体三族沿用 v5。</p>
 <div class="tokens">
-  <b><span class="sw" style="background:#F7F5F0"></span>纸白底 bg #F7F5F0</b>
-  <b><span class="sw" style="background:#12264A"></span>学院蓝 brand-900 #12264A</b>
-  <b><span class="sw" style="background:#1D4E89"></span>主色 brand-600 #1D4E89</b>
-  <b><span class="sw" style="background:#C3D3E8"></span>brand-200 #C3D3E8</b>
-  <b><span class="sw" style="background:#B93A2A"></span>朱砂 seal #B93A2A</b>
-  <b><span class="sw" style="background:#8A6A1F"></span>徽章金 brass-700 #8A6A1F</b>
-  <b><span class="sw" style="background:#F7EEDC"></span>brass-100 #F7EEDC</b>
-  <b><span class="sw" style="background:#1A1D24"></span>墨 ink #1A1D24</b>
-  <b><span class="sw" style="background:#646B78"></span>次要 sub #646B78</b>
-  <b><span class="sw" style="background:#E7E3DA"></span>暖线 line #E7E3DA</b>
+  <b><span class="sw" style="background:#FBF8F3"></span>奶油底 bg #FBF8F3</b>
+  <b><span class="sw" style="background:#D4381F"></span>主色 珊瑚朱 brand-600 #D4381F</b>
+  <b><span class="sw" style="background:#B52C17"></span>brand-700 #B52C17</b>
+  <b><span class="sw" style="background:#FFE9E2"></span>brand-100 #FFE9E2</b>
+  <b><span class="sw" style="background:#2B2724"></span>暖墨深块 brand-900 #2B2724</b>
+  <b><span class="sw" style="background:#C2341C"></span>朱砂 seal #C2341C</b>
+  <b><span class="sw" style="background:#9A6B14"></span>徽章金 brass-700 #9A6B14</b>
+  <b><span class="sw" style="background:#FBF2DF"></span>brass-100 #FBF2DF</b>
+  <b><span class="sw" style="background:#201E1C"></span>暖墨 ink #201E1C</b>
+  <b><span class="sw" style="background:#7A7369"></span>次要 sub #7A7369</b>
+  <b><span class="sw" style="background:#EFE9DF"></span>暖线 line #EFE9DF</b>
   <b>字号 5 值 72/48/36/30/24rpx</b>
   <b>动效 120/200/320/480ms</b>
 </div>
@@ -227,7 +228,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
       <span class="seal" style="margin-left:6px">校方认证</span>
       <div style="font-size:12px;color:var(--sub);margin-top:10px">印章签：朱砂 2rpx 描边 + 衬线字，只给红榜 / 校方公告 / 现场活动</div>
       <div style="margin-top:12px"><span class="tag-hot">热</span><span class="st st-on" style="margin-left:6px">已认证</span></div>
-      <div style="font-size:12px;color:var(--sub);margin-top:6px">徽章金只给「钱和热度」，学院蓝只给「可信和状态」</div>
+      <div style="font-size:12px;color:var(--sub);margin-top:6px">徽章金只给「钱和热度」，珊瑚朱只给「可信和状态」</div>
     </div>
   </div>
 </div>
@@ -260,12 +261,12 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
             <div class="bs-line"></div>
             <div class="bs-item"><span class="bs-num" data-count="12">12</span><span class="bs-label">在招岗位</span></div>
           </div>
-          <div class="band-pill tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C29A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg>11-08 双选会</div>
+          <div class="band-pill tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg>11-08 双选会</div>
         </div>
-        <div class="search-wrap"><div class="search"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>搜岗位、企业，如「食品研发」</div></div>
+        <div class="search-wrap"><div class="search"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>搜岗位、企业，如「食品研发」</div></div>
         <div class="filter-row">
           <div class="chips"><span class="chip on">全部岗位</span><span class="chip">校招正式</span><span class="chip">暑期实习</span><span class="chip">管培生</span></div>
-          <div class="filter-btn tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></svg>筛选</div>
+          <div class="filter-btn tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D4381F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></svg>筛选</div>
         </div>
         <div class="sec-head"><span style="display:flex;flex-direction:column"><span class="kicker">CAMPUS · 狮山</span><span class="sec-title" style="margin-top:3px">为你推荐</span></span><span class="sec-count">8 个在招</span></div>
         
@@ -280,7 +281,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
     </div>
     <div class="jc-tags"><span class="tag">河南南阳</span><span class="tag">本科</span><span class="tag">2028届</span></div>
     <div class="jc-foot">
-      <span class="jc-iv">2 位面试官已露脸 <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></span>
+      <span class="jc-iv">2 位面试官已露脸 <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></span>
       <span class="jc-apply"><span class="jc-apply-n">9</span> 人已投</span>
     </div>
   </div>
@@ -295,7 +296,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
     </div>
     <div class="jc-tags"><span class="tag">湖北武汉</span><span class="tag">本科</span><span class="tag">2028届</span></div>
     <div class="jc-foot">
-      <span class="jc-iv">1 位面试官已露脸 <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></span>
+      <span class="jc-iv">1 位面试官已露脸 <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></span>
       <span class="jc-apply"><span class="jc-apply-n">6</span> 人已投</span>
     </div>
   </div>
@@ -310,7 +311,7 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
     </div>
     <div class="jc-tags"><span class="tag">广东云浮</span><span class="tag">本科</span><span class="tag">2028届</span></div>
     <div class="jc-foot">
-      <span class="jc-iv">1 位面试官已露脸 <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></span>
+      <span class="jc-iv">1 位面试官已露脸 <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></span>
       <span class="jc-apply"><span class="jc-apply-n">7</span> 人已投</span>
     </div>
   </div>
@@ -322,10 +323,10 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
       </div>
       
   <div class="tabbar">
-    <div class="tb on"><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span>职位</span></div>
-    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></span><span>宣讲会</span></div>
-    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>消息</span></div>
-    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></span><span>我的</span></div>
+    <div class="tb on"><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D4381F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span>职位</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></span><span>宣讲会</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>消息</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></span><span>我的</span></div>
   </div>
     </div>
   </div>
@@ -344,15 +345,15 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
         <div class="card tap" style="margin-top:8px;display:flex;align-items:center">
           <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /></svg></div>
           <div style="flex:1;min-width:0;margin-left:12px"><div style="font-size:15px;font-weight:600">牧原食品股份有限公司</div><div style="font-size:12px;color:var(--sub);margin-top:4px">农牧食品 · 民企 · 10000人以上</div></div>
-          <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+          <span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
         </div>
         <div class="card"><div class="sec">岗位职责</div><div class="p">负责场区生产计划执行，包括配怀、产房、保育、育肥全流程轮岗；记录并分析生产数据，输出改进建议。</div></div>
         <div class="card-info"><div class="sec">面试官</div>
-          <div class="row"><div class="avatar">李</div><div style="flex:1"><div style="font-size:15px;font-weight:600">李振华 <span style="font-size:12px;color:var(--sub);font-weight:400">养殖事业部 HRD</span></div><div style="font-size:12px;color:var(--sub);margin-top:4px">看重驻场意愿与数据敏感度</div></div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div>
+          <div class="row"><div class="avatar">李</div><div style="flex:1"><div style="font-size:15px;font-weight:600">李振华 <span style="font-size:12px;color:var(--sub);font-weight:400">养殖事业部 HRD</span></div><div style="font-size:12px;color:var(--sub);margin-top:4px">看重驻场意愿与数据敏感度</div></div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div>
         </div>
         <div class="bottombar">
-          <div class="bb-ico tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></svg>收藏</div>
-          <div class="bb-ico tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>分享</div>
+          <div class="bb-ico tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></svg>收藏</div>
+          <div class="bb-ico tap"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>分享</div>
           <div class="btn-primary tap" style="flex:1">立即投递</div>
         </div>
       </div>
@@ -398,10 +399,10 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
       </div>
       
   <div class="tabbar">
-    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span>职位</span></div>
-    <div class="tb on"><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1D4E89" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></span><span>宣讲会</span></div>
-    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>消息</span></div>
-    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></span><span>我的</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span>职位</span></div>
+    <div class="tb on"><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D4381F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></span><span>宣讲会</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>消息</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></span><span>我的</span></div>
   </div>
     </div>
   </div>
@@ -456,15 +457,15 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
           <div class="cell" style="text-align:center"><div class="cell-n" style="font-size:18px">1</div><div class="cell-l">已报名</div></div>
         </div>
         <div class="card tap"><div class="row"><div style="flex:1"><div style="font-size:15px;font-weight:600">学籍认证 · 已通过</div><div style="font-size:12px;color:var(--sub);margin-top:4px">学信网验证码 + 抽检通过</div></div><span class="st st-on">已认证</span></div></div>
-        <div class="card tap"><div class="row"><div style="flex:1"><div style="font-size:15px;font-weight:600">我是企业 · 认领主页</div><div style="font-size:12px;color:var(--sub);margin-top:4px">发布岗位、查看候选人</div></div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div></div>
-        <div class="card"><div class="row"><div style="flex:1;font-size:15px">我的简历</div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="row" style="margin-top:12px"><div style="flex:1;font-size:15px">投递进展</div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="row" style="margin-top:12px"><div style="flex:1;font-size:15px">隐私与授权</div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div></div>
+        <div class="card tap"><div class="row"><div style="flex:1"><div style="font-size:15px;font-weight:600">我是企业 · 认领主页</div><div style="font-size:12px;color:var(--sub);margin-top:4px">发布岗位、查看候选人</div></div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div></div>
+        <div class="card"><div class="row"><div style="flex:1;font-size:15px">我的简历</div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="row" style="margin-top:12px"><div style="flex:1;font-size:15px">投递进展</div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="row" style="margin-top:12px"><div style="flex:1;font-size:15px">隐私与授权</div><span class="ico-s"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div></div>
       </div>
       
   <div class="tabbar">
-    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span>职位</span></div>
-    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></span><span>宣讲会</span></div>
-    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>消息</span></div>
-    <div class="tb on"><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></span><span>我的</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span><span>职位</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></span><span>宣讲会</span></div>
+    <div class="tb "><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>消息</span></div>
+    <div class="tb on"><span class="tb-ico"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A7369" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></span><span>我的</span></div>
   </div>
     </div>
   </div>
@@ -481,9 +482,9 @@ h1{font-size:22px;font-weight:700;margin-bottom:6px}
         <div class="tabs"><div class="tab on">岗位</div><div class="tab">候选人</div><div class="tab">数据</div></div>
         <div class="row" style="justify-content:space-between;padding:12px 16px 8px"><span style="font-size:12px;color:var(--sub)">3 个岗位 · 拖动排序</span><span class="btn-sm line tap">完成排序</span></div>
         <div class="draglist" id="draglist">
-          <div class="dragitem"><div style="flex:1"><div class="t">养殖生产管理培训生</div><div class="m">河南南阳 · 本科 · 9-13K</div></div><span class="grip"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></svg></span></div>
-          <div class="dragitem"><div style="flex:1"><div class="t">蛋白纯化工艺工程师</div><div class="m">湖北武汉 · 本科 · 9-14K</div></div><span class="grip"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></svg></span></div>
-          <div class="dragitem"><div style="flex:1"><div class="t">食品研发管培生</div><div class="m">广东云浮 · 本科 · 8-11K</div></div><span class="grip"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A3A8B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></svg></span></div>
+          <div class="dragitem"><div style="flex:1"><div class="t">养殖生产管理培训生</div><div class="m">河南南阳 · 本科 · 9-13K</div></div><span class="grip"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></svg></span></div>
+          <div class="dragitem"><div style="flex:1"><div class="t">蛋白纯化工艺工程师</div><div class="m">湖北武汉 · 本科 · 9-14K</div></div><span class="grip"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></svg></span></div>
+          <div class="dragitem"><div style="flex:1"><div class="t">食品研发管培生</div><div class="m">广东云浮 · 本科 · 8-11K</div></div><span class="grip"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4ADA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1" /> <circle cx="9" cy="5" r="1" /> <circle cx="9" cy="19" r="1" /> <circle cx="15" cy="12" r="1" /> <circle cx="15" cy="5" r="1" /> <circle cx="15" cy="19" r="1" /></svg></span></div>
         </div>
         <div style="font-size:12px;color:var(--sub);padding:8px 16px">候选人 · 左滑快捷标记</div>
         <div class="swipe" onclick="this.classList.toggle('open')">

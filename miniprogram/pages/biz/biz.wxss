@@ -16,7 +16,7 @@
 .top-name {
   font-size: 48rpx;
   font-weight: 700;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.25;
   letter-spacing: -1.5rpx;
   flex: 1;
@@ -33,7 +33,7 @@
 
 .top-sub {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
@@ -42,7 +42,7 @@
   display: flex;
   background: #FFFFFF;
   padding: 0 32rpx;
-  border-bottom: 1rpx solid #E7E3DA;
+  border-bottom: 1rpx solid #EFE9DF;
 }
 
 .tab {
@@ -50,14 +50,14 @@
   text-align: center;
   font-size: 24rpx;
   font-weight: 500;
-  color: #646B78;
+  color: #7A7369;
   height: 96rpx;
   line-height: 96rpx;
   position: relative;
 }
 
 .tab-on {
-  color: #1A1D24;
+  color: #201E1C;
   font-weight: 600;
 }
 
@@ -68,7 +68,7 @@
   bottom: 0;
   width: 64rpx;
   height: 4rpx;
-  background: #1A1D24;
+  background: #201E1C;
   transform: translateX(-50%);
 }
 
@@ -83,17 +83,17 @@
 
 .bar-t {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
 }
 
 .bar-s {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
 }
 
 .loading {
   text-align: center;
-  color: #646B78;
+  color: #7A7369;
   font-size: 24rpx;
   padding: 40rpx 0;
 }
@@ -101,7 +101,7 @@
 /* ---------- 岗位行卡（列表卡） ---------- */
 .jcard {
   background: #FFFFFF;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 16rpx;
   margin: 0 32rpx 16rpx;
   padding: 24rpx 32rpx;
@@ -121,7 +121,7 @@
 .jc-title {
   font-size: 36rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.4;
   overflow: hidden;
   white-space: nowrap;
@@ -130,7 +130,7 @@
 
 .jc-meta {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
   overflow: hidden;
   white-space: nowrap;
@@ -143,21 +143,21 @@
   justify-content: space-between;
   margin-top: 16rpx;
   padding-top: 16rpx;
-  border-top: 1rpx solid #F0EDE6;
+  border-top: 1rpx solid #F6F1E8;
   min-height: 88rpx;
   box-sizing: border-box;
 }
 
 .jc-stat {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
 }
 
 /* HR 的核心判断依据：数字必须跳出来 */
 .jc-num {
   font-size: 30rpx;
   font-weight: 700;
-  color: #1A1D24;
+  color: #201E1C;
   font-variant-numeric: tabular-nums;
   letter-spacing: -1rpx;
 }
@@ -171,9 +171,9 @@
   line-height: 54rpx;
   text-align: center;
   padding: 0 24rpx;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 6rpx;
-  color: #646B78;
+  color: #7A7369;
   font-size: 24rpx;
   margin-left: 16rpx;
   box-sizing: border-box;
@@ -193,7 +193,7 @@
   display: flex;
   align-items: center;
   background: #FFFFFF;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 16rpx;
   margin: 0 32rpx 16rpx;
   padding: 24rpx 32rpx;
@@ -203,7 +203,7 @@
   width: 80rpx;
   height: 80rpx;
   border-radius: 16rpx;
-  background: #12264A;
+  background: #2B2724;
   color: #FFFFFF;
   font-size: 24rpx;
   display: flex;
@@ -224,12 +224,12 @@
 .cc-name {
   font-size: 30rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 .cc-meta {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
   overflow: hidden;
   white-space: nowrap;
@@ -238,7 +238,7 @@
 
 .cc-job {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
   overflow: hidden;
   white-space: nowrap;
@@ -252,7 +252,7 @@
 .tip {
   text-align: center;
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   padding: 16rpx 32rpx;
 }
 
@@ -262,7 +262,7 @@
   flex-wrap: wrap;
   margin: 16rpx 32rpx 0;
   background: #FFFFFF;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 16rpx;
   overflow: hidden;
 }
@@ -271,11 +271,11 @@
   width: 50%;
   padding: 32rpx 0;
   text-align: center;
-  border-bottom: 1rpx solid #F0EDE6;
+  border-bottom: 1rpx solid #F6F1E8;
 }
 
 .cell:nth-child(odd) {
-  border-right: 1rpx solid #F0EDE6;
+  border-right: 1rpx solid #F6F1E8;
 }
 
 .cell:nth-child(3),
@@ -286,7 +286,7 @@
 .cell-n {
   font-size: 72rpx;
   font-weight: 700;
-  color: #1A1D24;
+  color: #201E1C;
   letter-spacing: -1rpx;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -294,7 +294,7 @@
 
 .cell-l {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
@@ -311,12 +311,12 @@
 
 .k {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
 }
 
 .v {
   font-size: 24rpx;
-  color: #1A1D24;
+  color: #201E1C;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -330,7 +330,7 @@
 .bar-name {
   width: 200rpx;
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   flex-shrink: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -340,7 +340,7 @@
 .bar-track {
   flex: 1;
   height: 8rpx;
-  background: #F0EDE6;
+  background: #F6F1E8;
   border-radius: 4rpx;
   margin: 0 16rpx;
   overflow: hidden;
@@ -348,7 +348,7 @@
 
 .bar-fill {
   height: 8rpx;
-  background: #1A1D24;
+  background: #201E1C;
   border-radius: 4rpx;
 }
 
@@ -356,18 +356,18 @@
   width: 48rpx;
   text-align: right;
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   flex-shrink: 0;
 }
 
 .hol {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
 }
 
 .foot-note {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   text-align: center;
   padding: 24rpx 32rpx;
 }
@@ -384,7 +384,7 @@
 
 .sort-tip {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   padding: 0 32rpx 16rpx;
 }
 
@@ -404,8 +404,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-color: #C3D3E8;
-  background: #F2F5F9;
+  border-color: #FFC9B8;
+  background: #FFF6F2;
 }
 
 .grip {

@@ -1,4 +1,4 @@
-<view class="sc">
+<view class="sc" style="--sc-x: {{insetX}}rpx; --sc-t: {{insetTop}}rpx; --sc-b: {{insetBottom}}rpx; --sc-r: {{radius}}rpx">
   <view class="sc-actions">
     <view wx:for="{{actions}}" wx:key="key"
           class="sc-btn sc-btn-{{item.type || 'default'}}"

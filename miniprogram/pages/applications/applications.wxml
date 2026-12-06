@@ -31,7 +31,8 @@
     <view class="btn-primary state-btn" bindtap="goHome">去看岗位</view>
   </view>
 
-  <swipe-cell wx:for="{{list}}" wx:key="id" actions="{{swipeActions}}" bind:action="onSwipe" data-job="{{item.jobId}}">
+  <swipe-cell wx:for="{{list}}" wx:key="id" actions="{{swipeActions}}" bind:action="onSwipe" data-job="{{item.jobId}}"
+              inset-top="{{16}}" inset-bottom="{{0}}">
   <view class="app-card tap" data-id="{{item.jobId}}" bindtap="goJob">
     <view class="c-top">
       <view class="c-main">

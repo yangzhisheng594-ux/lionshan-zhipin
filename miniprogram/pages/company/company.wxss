@@ -16,7 +16,7 @@
   width: 112rpx;
   height: 112rpx;
   border-radius: 16rpx;
-  background: #12264A;
+  background: #2B2724;
   color: #FFFFFF;
   font-size: 36rpx;
   font-weight: 500;
@@ -35,7 +35,7 @@
 }
 
 .hero-name {
-  color: #1A1D24;
+  color: #201E1C;
   font-size: 48rpx;
   font-weight: 700;
   line-height: 1.25;
@@ -43,7 +43,7 @@
 }
 
 .hero-meta {
-  color: #646B78;
+  color: #7A7369;
   font-size: 24rpx;
   margin-top: 8rpx;
 }
@@ -56,7 +56,7 @@
   display: flex;
   margin-top: 32rpx;
   padding-top: 24rpx;
-  border-top: 1rpx solid #F0EDE6;
+  border-top: 1rpx solid #F6F1E8;
 }
 
 .hstat {
@@ -65,7 +65,7 @@
 
 .hnum {
   display: block;
-  color: #1A1D24;
+  color: #201E1C;
   font-size: 36rpx;
   font-weight: 700;
   letter-spacing: -1rpx;
@@ -75,7 +75,7 @@
 
 .hlab {
   display: block;
-  color: #646B78;
+  color: #7A7369;
   font-size: 24rpx;
   margin-top: 8rpx;
 }
@@ -88,12 +88,12 @@
 .intro {
   font-size: 30rpx;
   line-height: 1.8;
-  color: #4A515E;
+  color: #57524B;
 }
 
 .event-line {
   margin-top: 24rpx;
-  background: #F0EDE6;
+  background: #F6F1E8;
   border-radius: 6rpx;
   padding: 16rpx 24rpx;
   display: flex;
@@ -107,7 +107,7 @@
 
 .el-text {
   font-size: 24rpx;
-  color: #4A515E;
+  color: #57524B;
   line-height: 1.5;
 }
 
@@ -120,7 +120,7 @@
   display: flex;
   align-items: flex-start;
   padding: 24rpx 0;
-  border-bottom: 1rpx solid #F0EDE6;
+  border-bottom: 1rpx solid #F6F1E8;
 }
 
 .iv:last-child {
@@ -137,32 +137,32 @@
 .iv-name {
   font-size: 36rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 .iv-title {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   font-weight: 400;
   margin-left: 8rpx;
 }
 
 .iv-bio {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
   line-height: 1.5;
 }
 
 .arrow {
-  color: #A3A8B0;
+  color: #B4ADA3;
   font-size: 36rpx;
   margin-left: 8rpx;
 }
 
 .empty-sm {
   text-align: center;
-  color: #646B78;
+  color: #7A7369;
   font-size: 24rpx;
   padding: 32rpx 0;
 }
@@ -171,7 +171,7 @@
   display: flex;
   align-items: center;
   padding: 24rpx 0;
-  border-bottom: 1rpx solid #F0EDE6;
+  border-bottom: 1rpx solid #F6F1E8;
 }
 
 .jb:last-child {
@@ -188,12 +188,12 @@
 .jb-title {
   font-size: 36rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 .jb-meta {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
@@ -203,7 +203,7 @@
 }
 
 .jb-salary {
-  color: #1A1D24;
+  color: #201E1C;
   font-size: 36rpx;
   font-weight: 700;
   letter-spacing: -1rpx;
@@ -212,14 +212,14 @@
 
 .jb-sub {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
 .foot {
   text-align: center;
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   padding: 40rpx 32rpx;
   line-height: 1.5;
 }

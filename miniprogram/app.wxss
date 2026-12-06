@@ -1,12 +1,12 @@
 /* ============================================================
-   狮山直聘 · 全局样式 v5（对应 preview/设计规范-v5.md）
-   v5 只解决两件事：字体被设计过、配色有校园身份。
+   狮山直聘 · 全局样式 v6（对应 preview/设计规范-v6.md）
+   v5 的问题：学院深蓝「太硬太冷」，不像给大学生用的产品。
+   v6 配色：奶油暖底 + 珊瑚朱主色（年轻/活泼）+ 暖墨深块（高级）+ 徽章金（钱与热度），零绿、零冷蓝。
 
-   字体三族（这是「字体设计」的全部内容，不是换了个默认字体）：
+   字体三族（v5 定型，v6 沿用）：
      --font-serif  标题族：宋体系，学术/学位袍/校报的气质，只给 ≥36rpx 的标题
      --font-sans   正文族：黑体系，30/24rpx 的所有可读文本
      --font-num    数字族：DIN 系等宽数字，只给需要纵向对齐的数字
-   配色：纸白暖底 + 学院深蓝（严肃/B 端）+ 朱砂（红榜/警示）+ 徽章金（钱与热度），零绿
 
    字号 5 值：72 / 48 / 36 / 30 / 24（最小 24）
    间距 7 档：8 / 16 / 24 / 32 / 40 / 56 / 96
@@ -15,35 +15,35 @@
    ============================================================ */
 
 page {
-  /* ---------- 中性：暖调纸感，不是冷蓝灰 ---------- */
-  --ink: #1A1D24;
-  --body: #4A515E;
-  --sub: #646B78;
-  --hint: #A3A8B0;
-  --line: #E7E3DA;
-  --fill: #F0EDE6;
-  --bg: #F7F5F0;
+  /* ---------- 中性：奶油暖底，全暖调，不带一丝冷蓝 ---------- */
+  --ink: #201E1C;
+  --body: #57524B;
+  --sub: #7A7369;
+  --hint: #B4ADA3;
+  --line: #EFE9DF;
+  --fill: #F6F1E8;
+  --bg: #FBF8F3;
   --surface: #FFFFFF;
 
-  /* ---------- 学院蓝：主色，B 端严肃感的来源 ---------- */
-  --brand-900: #12264A;
-  --brand-700: #1B3A6B;
-  --brand-600: #1D4E89;
-  --brand-500: #3E6FB0;
-  --brand-200: #C3D3E8;
-  --brand-100: #E4EBF4;
-  --brand-050: #F2F5F9;
+  /* ---------- 珊瑚朱：主色。校园红榜/印章/公告栏的暖红，不是电商橙 ---------- */
+  --brand-900: #2B2724; /* 深色块改暖墨，不再用深蓝 */
+  --brand-700: #B52C17;
+  --brand-600: #D4381F; /* 主按钮/选中/链接，白底对比 4.8:1 */
+  --brand-500: #FF8A6B; /* 深底上的高亮 */
+  --brand-200: #FFC9B8;
+  --brand-100: #FFE9E2;
+  --brand-050: #FFF6F2;
 
   /* ---------- 徽章金：只给「钱和热度」 ---------- */
-  --brass-700: #8A6A1F;
-  --brass-500: #C29A3C;
-  --brass-200: #E8D7B0;
-  --brass-100: #F7EEDC;
+  --brass-700: #9A6B14;
+  --brass-500: #D9A441;
+  --brass-200: #F0DDB5;
+  --brass-100: #FBF2DF;
 
-  /* ---------- 朱砂：红榜 / 校方公告 / 警示 ---------- */
-  --seal: #B93A2A;
-  --seal-bg: #FBF0EC;
-  --seal-line: #F0D5CC;
+  /* ---------- 朱砂：印章签 / 红榜 / 警示 ---------- */
+  --seal: #C2341C;
+  --seal-bg: #FDF0EE;
+  --seal-line: #F6D2CB;
 
   --dur-1: 120ms;
   --dur-2: 200ms;
@@ -164,32 +164,32 @@ page {
 
 /* ---------- 颜色 ---------- */
 .c-ink {
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 .c-body {
-  color: #4A515E;
+  color: #57524B;
 }
 
 .c-sub {
-  color: #646B78;
+  color: #7A7369;
 }
 
 /* hint 只允许出现在箭头 / 禁用 / 纯装饰字形上 */
 .c-hint {
-  color: #A3A8B0;
+  color: #B4ADA3;
 }
 
 .c-brand {
-  color: #1D4E89;
+  color: #D4381F;
 }
 
 .c-amber {
-  color: #8A6A1F;
+  color: #9A6B14;
 }
 
 .danger {
-  color: #B93A2A;
+  color: #C2341C;
 }
 
 .row {
@@ -209,7 +209,7 @@ page {
 
 .muted,
 .tiny {
-  color: #646B78;
+  color: #7A7369;
   font-size: 24rpx;
 }
 
@@ -217,17 +217,17 @@ page {
 
 /* 数据带：通栏、无圆角、浅品牌底 + 底 1rpx 品牌描边 */
 .card-data {
-  background: #F2F5F9;
+  background: #FFF6F2;
   margin: 0;
   border: none;
   border-radius: 0;
   padding: 24rpx 32rpx;
-  border-bottom: 1rpx solid #C3D3E8;
+  border-bottom: 1rpx solid #FFC9B8;
 }
 
 /* 深色数据带：仅用于「数据时刻」（首页数据带、投递进展汇总） */
 .card-data.is-dark {
-  background: #12264A;
+  background: #2B2724;
   border-bottom: none;
   color: #FFFFFF;
 }
@@ -236,7 +236,7 @@ page {
 .card-list,
 .card {
   background: #FFFFFF;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 16rpx;
   padding: 24rpx 32rpx;
   margin: 0 32rpx 16rpx;
@@ -244,12 +244,12 @@ page {
 
 /* 信息卡：无边框、圆角 16、左 6rpx 品牌竖条、浅品牌底 */
 .card-info {
-  background: #F2F5F9;
+  background: #FFF6F2;
   border: none;
   border-radius: 16rpx;
   padding: 40rpx 32rpx 40rpx 36rpx;
   margin: 0 32rpx 16rpx;
-  border-left: 6rpx solid #1D4E89;
+  border-left: 6rpx solid #D4381F;
 }
 
 /* 提示态容器：空态专用，无边框无圆角，居中 96/32 */
@@ -262,8 +262,8 @@ page {
 
 /* C2 块级失败 */
 .err-box {
-  background: #FBF0EC;
-  border: 1rpx solid #F0D5CC;
+  background: #FDF0EE;
+  border: 1rpx solid #F6D2CB;
   border-radius: 16rpx;
   padding: 24rpx;
   margin: 16rpx 32rpx 0;
@@ -271,11 +271,11 @@ page {
 }
 
 .err-bar {
-  border: 1rpx solid #B93A2A;
+  border: 1rpx solid #C2341C;
   border-radius: 16rpx;
   padding: 24rpx;
   margin: 16rpx 32rpx 0;
-  color: #B93A2A;
+  color: #C2341C;
   font-size: 24rpx;
   line-height: 1.5;
 }
@@ -285,13 +285,13 @@ page {
   font-size: 36rpx;
   font-weight: 600;
   line-height: 1.4;
-  color: #1A1D24;
+  color: #201E1C;
   margin-bottom: 24rpx;
 }
 
 .divider {
   height: 1rpx;
-  background: #E7E3DA;
+  background: #EFE9DF;
   margin: 24rpx 0;
 }
 
@@ -302,20 +302,20 @@ page {
   line-height: 44rpx;
   padding: 0 16rpx;
   border-radius: 6rpx;
-  background: #F0EDE6;
-  color: #646B78;
+  background: #F6F1E8;
+  color: #7A7369;
   font-size: 24rpx;
   margin-right: 8rpx;
 }
 
 .tag-grey,
 .tag-gold {
-  background: #F0EDE6;
-  color: #646B78;
+  background: #F6F1E8;
+  color: #7A7369;
 }
 
 .tag-on {
-  background: #1D4E89;
+  background: #D4381F;
   color: #FFFFFF;
   font-weight: 500;
 }
@@ -326,10 +326,10 @@ page {
   height: 40rpx;
   line-height: 38rpx;
   padding: 0 14rpx;
-  border: 1rpx solid #E8D7B0;
+  border: 1rpx solid #F0DDB5;
   border-radius: 6rpx;
-  background: #F7EEDC;
-  color: #8A6A1F;
+  background: #FBF2DF;
+  color: #9A6B14;
   font-size: 24rpx;
   font-weight: 600;
 }
@@ -340,9 +340,9 @@ page {
   height: 44rpx;
   line-height: 42rpx;
   padding: 0 16rpx;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 6rpx;
-  color: #646B78;
+  color: #7A7369;
   font-size: 24rpx;
   font-weight: 500;
   white-space: nowrap;
@@ -350,17 +350,17 @@ page {
 
 /* 有效：在招 / 已认证 / 邀面试 */
 .st-on {
-  color: #1B3A6B;
-  background: #F2F5F9;
-  border-color: #C3D3E8;
+  color: #B52C17;
+  background: #FFF6F2;
+  border-color: #FFC9B8;
   font-weight: 600;
 }
 
 /* 失效：已下架 / 已结束 */
 .st-off {
-  color: #646B78;
-  background: #F0EDE6;
-  border-color: #F0EDE6;
+  color: #7A7369;
+  background: #F6F1E8;
+  border-color: #F6F1E8;
   font-weight: 400;
 }
 
@@ -370,7 +370,7 @@ page {
   width: 88rpx;
   height: 88rpx;
   border-radius: 16rpx;
-  background: #12264A;
+  background: #2B2724;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -399,8 +399,8 @@ page {
   width: 80rpx;
   height: 80rpx;
   border-radius: 50%;
-  background: #E4EBF4;
-  color: #1B3A6B;
+  background: #FFE9E2;
+  color: #B52C17;
   font-size: 30rpx;
   font-weight: 600;
   display: flex;
@@ -420,7 +420,7 @@ page {
 
 /* 薪资：琥珀，36/700，单位由页面拆段降 24 */
 .salary {
-  color: #8A6A1F;
+  color: #9A6B14;
   font-size: 36rpx;
   font-weight: 700;
   letter-spacing: -0.5rpx;
@@ -431,7 +431,7 @@ page {
 .btn-primary {
   height: 96rpx;
   border-radius: 16rpx;
-  background: #1D4E89;
+  background: #D4381F;
   color: #FFFFFF;
   font-size: 30rpx;
   font-weight: 600;
@@ -444,8 +444,8 @@ page {
 .btn-ghost {
   height: 96rpx;
   border-radius: 16rpx;
-  background: #E4EBF4;
-  color: #1B3A6B;
+  background: #FFE9E2;
+  color: #B52C17;
   font-size: 30rpx;
   font-weight: 500;
   display: flex;
@@ -457,9 +457,9 @@ page {
 .btn-outline {
   height: 96rpx;
   border-radius: 16rpx;
-  border: 1rpx solid #1D4E89;
+  border: 1rpx solid #D4381F;
   background: #FFFFFF;
-  color: #1D4E89;
+  color: #D4381F;
   font-size: 30rpx;
   font-weight: 500;
   display: flex;
@@ -475,7 +475,7 @@ page {
   height: 64rpx;
   padding: 0 28rpx;
   border-radius: 6rpx;
-  background: #1D4E89;
+  background: #D4381F;
   color: #FFFFFF;
   font-size: 24rpx;
   font-weight: 500;
@@ -483,18 +483,18 @@ page {
 
 .btn-sm-line {
   background: #FFFFFF;
-  color: #1D4E89;
-  border: 1rpx solid #1D4E89;
+  color: #D4381F;
+  border: 1rpx solid #D4381F;
 }
 
 .btn-disabled {
-  background: #F0EDE6;
-  color: #646B78;
+  background: #F6F1E8;
+  color: #7A7369;
 }
 
 /* ---------- 错误 / 空态文字 ---------- */
 .err-line {
-  color: #B93A2A;
+  color: #C2341C;
   font-size: 24rpx;
   line-height: 1.4;
   margin-top: 8rpx;
@@ -503,13 +503,13 @@ page {
 .err-title {
   font-size: 36rpx;
   font-weight: 600;
-  color: #B93A2A;
+  color: #C2341C;
   line-height: 1.4;
 }
 
 .err-desc {
   font-size: 24rpx;
-  color: #B93A2A;
+  color: #C2341C;
   line-height: 1.5;
   margin-top: 8rpx;
 }
@@ -517,7 +517,7 @@ page {
 .state-title {
   font-size: 36rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.4;
 }
 
@@ -525,7 +525,7 @@ page {
   font-size: 30rpx;
   font-weight: 400;
   line-height: 1.7;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
@@ -591,7 +591,7 @@ page {
 
 /* 骨架屏呼吸：不用「加载中…」文字 */
 .sk {
-  background: #E7E3DA;
+  background: #EFE9DF;
   border-radius: 8rpx;
   animation: skBreath 1.4s linear infinite;
 }
@@ -607,7 +607,7 @@ page {
 
 /* 浮层投影：仅弹层 / toast 使用，卡片仍无投影 */
 .float-shadow {
-  box-shadow: 0 8rpx 32rpx rgba(18, 38, 74, 0.12);
+  box-shadow: 0 8rpx 32rpx rgba(43, 39, 36, 0.12);
 }
 
 /* 尊重「减少动态效果」系统设置 */

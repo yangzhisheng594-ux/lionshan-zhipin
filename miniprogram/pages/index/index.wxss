@@ -36,7 +36,7 @@
 
 .bs-label {
   font-size: 24rpx;
-  color: #C3D3E8;
+  color: #FFC9B8;
   margin-left: 8rpx;
 }
 
@@ -54,8 +54,8 @@
   height: 48rpx;
   padding: 0 16rpx 0 12rpx;
   border-radius: 24rpx;
-  background: rgba(194, 154, 60, 0.16);
-  border: 1rpx solid rgba(194, 154, 60, 0.45);
+  background: rgba(217, 164, 65, 0.16);
+  border: 1rpx solid rgba(217, 164, 65, 0.45);
   display: flex;
   align-items: center;
 }
@@ -69,7 +69,7 @@
 .pill-text {
   font-size: 24rpx;
   font-weight: 500;
-  color: #E8C97A;
+  color: #F2C66D;
   line-height: 1;
   white-space: nowrap;
 }
@@ -83,7 +83,7 @@
   display: flex;
   align-items: center;
   background: #FFFFFF;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 12rpx;
   height: 96rpx;
   padding: 0 24rpx;
@@ -100,11 +100,11 @@
   flex: 1;
   font-size: 30rpx;
   height: 96rpx;
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 .ph {
-  color: #646B78;
+  color: #7A7369;
 }
 
 /* ---------- 合并筛选行 ---------- */
@@ -131,8 +131,8 @@
   padding: 0 16rpx;
   margin: 22rpx 8rpx 22rpx 0;
   border-radius: 6rpx;
-  background: #F0EDE6;
-  color: #646B78;
+  background: #F6F1E8;
+  color: #7A7369;
   font-size: 24rpx;
   font-weight: 400;
 }
@@ -147,7 +147,7 @@
 }
 
 .chip-on {
-  background: #1D4E89;
+  background: #D4381F;
   color: #FFFFFF;
   font-weight: 500;
 }
@@ -158,7 +158,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-left: 1rpx solid #E7E3DA;
+  border-left: 1rpx solid #EFE9DF;
   flex-shrink: 0;
   margin-left: 8rpx;
 }
@@ -172,7 +172,7 @@
 .filter-text {
   font-size: 24rpx;
   font-weight: 500;
-  color: #1D4E89;
+  color: #D4381F;
   line-height: 1;
 }
 
@@ -192,20 +192,20 @@
 .sec-title {
   font-size: 36rpx;
   font-weight: 700;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.4;
   margin-top: 8rpx;
 }
 
 .sec-count {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
 }
 
 /* ---------- 岗位卡（5 单元） ---------- */
 .job-card {
   background: #FFFFFF;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 16rpx;
   margin: 0 32rpx 16rpx;
   padding: 24rpx 32rpx 8rpx;
@@ -234,7 +234,7 @@
 .jc-title {
   font-size: 36rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.4;
   flex: 0 1 auto;
   min-width: 0;
@@ -257,7 +257,7 @@
 /* 修复：公司名可压缩 + 省略，认证签不再把公司名挤出卡片 */
 .jc-cname {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -288,7 +288,7 @@
 .sal-num {
   font-size: 36rpx;
   font-weight: 700;
-  color: #8A6A1F;
+  color: #9A6B14;
   letter-spacing: -0.5rpx;
   font-variant-numeric: tabular-nums;
 }
@@ -296,7 +296,7 @@
 .sal-unit {
   font-size: 24rpx;
   font-weight: 600;
-  color: #8A6A1F;
+  color: #9A6B14;
   margin-left: 2rpx;
 }
 
@@ -311,14 +311,14 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 8rpx;
-  border-top: 1rpx solid #F0EDE6;
+  border-top: 1rpx solid #F6F1E8;
 }
 
 .jc-iv {
   display: flex;
   align-items: center;
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
 }
 
 .jc-arrow {
@@ -329,14 +329,14 @@
 
 .jc-apply {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-left: auto;
 }
 
 .jc-apply-n {
   font-size: 30rpx;
   font-weight: 700;
-  color: #1D4E89;
+  color: #D4381F;
   font-variant-numeric: tabular-nums;
 }
 
@@ -344,8 +344,8 @@
 .ev-card {
   display: flex;
   align-items: center;
-  background: #F2F5F9;
-  border: 1rpx solid #C3D3E8;
+  background: #FFF6F2;
+  border: 1rpx solid #FFC9B8;
   border-radius: 16rpx;
   margin: 0 32rpx 16rpx;
   padding: 24rpx 32rpx;
@@ -360,7 +360,7 @@
 .ev-title {
   font-size: 36rpx;
   font-weight: 700;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.4;
 }
 
@@ -370,7 +370,7 @@
 
 .ev-meta {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
   line-height: 1.5;
 }
@@ -379,13 +379,13 @@
   width: 120rpx;
   flex-shrink: 0;
   text-align: center;
-  border-left: 1rpx solid #C3D3E8;
+  border-left: 1rpx solid #FFC9B8;
 }
 
 .ev-day {
   font-size: 36rpx;
   font-weight: 700;
-  color: #1D4E89;
+  color: #D4381F;
   line-height: 1.2;
   letter-spacing: -0.5rpx;
   font-variant-numeric: tabular-nums;
@@ -393,7 +393,7 @@
 
 .ev-week {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
@@ -401,7 +401,7 @@
 .list-foot {
   text-align: center;
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   padding: 16rpx 32rpx 96rpx;
 }
 
@@ -412,7 +412,7 @@
   right: 0;
   top: 0;
   bottom: 0;
-  background: rgba(18, 38, 74, 0.45);
+  background: rgba(43, 39, 36, 0.45);
   z-index: 90;
   animation: maskIn var(--dur-2) linear both;
 }
@@ -482,7 +482,7 @@
 
 .sheet-label {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-bottom: 16rpx;
 }
 
@@ -499,7 +499,7 @@
   display: flex;
   align-items: center;
   padding: 16rpx 0;
-  border-top: 1rpx solid #E7E3DA;
+  border-top: 1rpx solid #EFE9DF;
 }
 
 .sheet-btn {

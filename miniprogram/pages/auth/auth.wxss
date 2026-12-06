@@ -10,13 +10,13 @@
 .intro-t {
   font-size: 36rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.4;
 }
 
 .intro-s {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   line-height: 1.5;
   margin-top: 8rpx;
 }
@@ -26,7 +26,7 @@
   margin: 24rpx 32rpx 0;
   background: #FFFFFF;
   border-radius: 16rpx;
-  border-left: 6rpx solid #1A1D24;
+  border-left: 6rpx solid #201E1C;
   padding: 40rpx 32rpx 40rpx 36rpx;
   text-align: center;
 }
@@ -35,7 +35,7 @@
   width: 88rpx;
   height: 88rpx;
   border-radius: 50%;
-  background: #1A1D24;
+  background: #201E1C;
   color: #FFFFFF;
   font-size: 36rpx;
   display: flex;
@@ -47,13 +47,13 @@
 .state-t {
   font-size: 36rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.4;
 }
 
 .state-s {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 16rpx;
   line-height: 1.5;
 }
@@ -63,7 +63,7 @@
   margin-top: 24rpx;
   font-size: 24rpx;
   font-weight: 500;
-  color: #1D4E89;
+  color: #D4381F;
   padding: 16rpx 24rpx;
 }
 
@@ -75,7 +75,7 @@
 .seg {
   display: flex;
   margin: 24rpx 32rpx 0;
-  border: 1rpx solid #E7E3DA;
+  border: 1rpx solid #EFE9DF;
   border-radius: 16rpx;
   overflow: hidden;
   background: #FFFFFF;
@@ -86,13 +86,13 @@
   text-align: center;
   font-size: 24rpx;
   font-weight: 500;
-  color: #646B78;
+  color: #7A7369;
   height: 88rpx;
   line-height: 88rpx;
 }
 
 .seg-on {
-  background: #1A1D24;
+  background: #201E1C;
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -104,7 +104,7 @@
 }
 
 .field {
-  border-bottom: 1rpx solid #F0EDE6;
+  border-bottom: 1rpx solid #F6F1E8;
 }
 
 .field:last-child {
@@ -119,59 +119,59 @@
 }
 
 .field-focus {
-  border-bottom-color: #1A1D24;
+  border-bottom-color: #201E1C;
 }
 
 .label {
   width: 160rpx;
   font-size: 30rpx;
-  color: #1A1D24;
+  color: #201E1C;
   flex-shrink: 0;
 }
 
 .req::after {
   content: " *";
-  color: #B93A2A;
+  color: #C2341C;
 }
 
 .input {
   flex: 1;
   font-size: 30rpx;
-  color: #1A1D24;
+  color: #201E1C;
   height: 96rpx;
 }
 
 .ph {
-  color: #646B78;
+  color: #7A7369;
 }
 
 .picker {
   flex: 1;
   font-size: 30rpx;
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 .picker-ph {
-  color: #646B78;
+  color: #7A7369;
 }
 
 .arrow {
-  color: #A3A8B0;
+  color: #B4ADA3;
   font-size: 36rpx;
 }
 
 /* 字段级错误：下方 20rpx danger 文字 + 输入行 danger 下边 */
 .field-err .field-row {
-  border-bottom-color: #B93A2A;
+  border-bottom-color: #C2341C;
 }
 
 .field-err .label {
-  color: #B93A2A;
+  color: #C2341C;
 }
 
 .sec-d {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   line-height: 1.5;
   margin: 8rpx 0 16rpx;
 }
@@ -193,7 +193,7 @@
 
 .upload {
   height: 200rpx;
-  border: 1rpx dashed #E7E3DA;
+  border: 1rpx dashed #EFE9DF;
   border-radius: 16rpx;
   display: flex;
   flex-direction: column;
@@ -203,13 +203,13 @@
 
 .upload-plus {
   font-size: 48rpx;
-  color: #A3A8B0;
+  color: #B4ADA3;
   line-height: 1;
 }
 
 .upload-t {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 16rpx;
 }
 
@@ -237,7 +237,7 @@
 .submit {
   margin: 32rpx 32rpx 0;
   height: 96rpx;
-  background: #1A1D24;
+  background: #201E1C;
   color: #FFFFFF;
   border-radius: 16rpx;
   font-size: 30rpx;
@@ -248,13 +248,13 @@
 }
 
 .submit-dis {
-  background: #F0EDE6;
-  color: #646B78;
+  background: #F6F1E8;
+  color: #7A7369;
 }
 
 .foot {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   line-height: 1.4;
   padding: 24rpx 32rpx;
   text-align: center;

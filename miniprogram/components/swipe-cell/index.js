@@ -20,7 +20,12 @@ Component({
     disabled: {
       type: Boolean,
       value: false
-    }
+    },
+    // 卡片自身的外边距与圆角（rpx），操作区据此对齐，避免从圆角缺口露出
+    insetX: { type: Number, value: 32 },
+    insetTop: { type: Number, value: 0 },
+    insetBottom: { type: Number, value: 16 },
+    radius: { type: Number, value: 16 }
   },
 
   data: {

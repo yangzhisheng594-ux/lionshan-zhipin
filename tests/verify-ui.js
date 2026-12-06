@@ -9,10 +9,14 @@ const BANNED_COLORS = ['#C0C4C8', '#9AA0A6'];
 const BANNED_HEX = ['#0E7A4B', '#128B56', '#0A5C39', '#1B6B4A', '#F7F7F8',
   // v3 旧色
   '#111315', '#3D4247', '#6B7075', '#9AA0A6', '#EBECED', '#EDEEEF', '#F2F3F5', '#F4F5F6', '#1F2226', '#2B6CE0', '#D6E2FA',
-  // v4 旧色（v5 已全部换掉）
+  // v4 旧色
   '#111936', '#3B435C', '#5F6880', '#9AA1B5', '#E3E6EF', '#EEF0F6', '#F2F4F9',
   '#131C40', '#1F2F73', '#2B4EE6', '#4C6BF5', '#C9D4FB', '#E7ECFE', '#F4F6FF',
-  '#9A5B12', '#E0942B', '#FDF1DF', '#C33A2E'];
+  '#9A5B12', '#E0942B', '#FDF1DF', '#C33A2E',
+  // v5 旧色（v6 已全部换掉）
+  '#F7F5F0', '#E7E3DA', '#F0EDE6', '#1A1D24', '#4A515E', '#646B78', '#A3A8B0',
+  '#12264A', '#1B3A6B', '#1D4E89', '#3E6FB0', '#C3D3E8', '#E4EBF4', '#F2F5F9',
+  '#8A6A1F', '#C29A3C', '#E8D7B0', '#F7EEDC', '#B93A2A', '#FBF0EC', '#F0D5CC'];
 
 function walk(dir, out) {
   for (const f of fs.readdirSync(dir)) {
@@ -130,8 +134,8 @@ if (!/88rpx/.test(bandBlock)) {
 
 // 7 v5 结构：配色三色、字体三族、动效类、logo 不再渲染文字
 const appWxss = fs.readFileSync(path.join(ROOT, 'app.wxss'), 'utf8');
-['#1D4E89', '#12264A', '#B93A2A', '#8A6A1F', '#F7F5F0'].forEach(function (hex) {
-  if (appWxss.toUpperCase().indexOf(hex) < 0) problems.push('v5 配色缺失 ' + hex + ' · app.wxss');
+['#D4381F', '#2B2724', '#C2341C', '#9A6B14', '#FBF8F3'].forEach(function (hex) {
+  if (appWxss.toUpperCase().indexOf(hex) < 0) problems.push('v6 配色缺失 ' + hex + ' · app.wxss');
 });
 ['--font-serif', '--font-sans', '--font-num', 'Songti SC', 'PingFang SC', 'DIN Alternate'].forEach(function (k) {
   if (appWxss.indexOf(k) < 0) problems.push('v5 字体族缺失 ' + k + ' · app.wxss');

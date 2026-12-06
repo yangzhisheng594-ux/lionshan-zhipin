@@ -13,7 +13,7 @@
 }
 
 .head-title {
-  color: #1A1D24;
+  color: #201E1C;
   font-size: 48rpx;
   font-weight: 700;
   line-height: 1.25;
@@ -34,7 +34,7 @@
 }
 
 .sal-main {
-  color: #1A1D24;
+  color: #201E1C;
   font-size: 36rpx;
   font-weight: 700;
   letter-spacing: -1rpx;
@@ -42,7 +42,7 @@
 }
 
 .sal-tail {
-  color: #646B78;
+  color: #7A7369;
   font-size: 24rpx;
   margin-left: 8rpx;
 }
@@ -56,14 +56,14 @@
 .head-stat {
   margin-top: 16rpx;
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   line-height: 1.5;
   padding-top: 16rpx;
-  border-top: 1rpx solid #F0EDE6;
+  border-top: 1rpx solid #F6F1E8;
 }
 
 .hl {
-  color: #1A1D24;
+  color: #201E1C;
   font-size: 30rpx;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -73,7 +73,7 @@
 
 .sep {
   margin: 0 8rpx;
-  color: #A3A8B0;
+  color: #B4ADA3;
 }
 
 /* ---------- 企业 ---------- */
@@ -104,7 +104,7 @@
 .cc-name {
   font-size: 36rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
   max-width: 360rpx;
   overflow: hidden;
   white-space: nowrap;
@@ -118,12 +118,12 @@
 
 .cc-meta {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
 .cc-arrow {
-  color: #A3A8B0;
+  color: #B4ADA3;
   font-size: 36rpx;
   margin-left: 8rpx;
 }
@@ -147,8 +147,8 @@
   width: 40rpx;
   height: 40rpx;
   border-radius: 6rpx;
-  background: #F0EDE6;
-  color: #646B78;
+  background: #F6F1E8;
+  color: #7A7369;
   font-size: 24rpx;
   display: flex;
   align-items: center;
@@ -162,7 +162,7 @@
   flex: 1;
   font-size: 30rpx;
   line-height: 1.8;
-  color: #4A515E;
+  color: #57524B;
 }
 
 .perk-row {
@@ -185,7 +185,7 @@
 
 .iv-head-note {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
 }
 
 .iv-list {
@@ -196,7 +196,7 @@
   display: flex;
   align-items: flex-start;
   padding: 24rpx 0;
-  border-bottom: 1rpx solid #F0EDE6;
+  border-bottom: 1rpx solid #F6F1E8;
 }
 
 .iv:last-child {
@@ -225,18 +225,18 @@
 .iv-name {
   font-size: 36rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 .iv-title {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-left: 8rpx;
 }
 
 .iv-bio {
   font-size: 30rpx;
-  color: #4A515E;
+  color: #57524B;
   line-height: 1.8;
   margin-top: 8rpx;
 }
@@ -246,7 +246,7 @@
 }
 
 .iv-arrow {
-  color: #A3A8B0;
+  color: #B4ADA3;
   font-size: 36rpx;
   margin-left: 8rpx;
 }
@@ -269,13 +269,13 @@
 .ec-title {
   font-size: 30rpx;
   font-weight: 600;
-  color: #1A1D24;
+  color: #201E1C;
   line-height: 1.5;
 }
 
 .ec-meta {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
@@ -283,7 +283,7 @@
   width: 144rpx;
   height: 64rpx;
   border-radius: 6rpx;
-  background: #1A1D24;
+  background: #201E1C;
   color: #FFFFFF;
   font-size: 24rpx;
   font-weight: 500;
@@ -301,7 +301,7 @@
 
 .notice-text {
   font-size: 30rpx;
-  color: #4A515E;
+  color: #57524B;
   line-height: 1.8;
 }
 
@@ -316,7 +316,7 @@
   right: 0;
   bottom: 0;
   background: #FFFFFF;
-  border-top: 1rpx solid #E7E3DA;
+  border-top: 1rpx solid #EFE9DF;
   padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
@@ -349,17 +349,17 @@
 
 .bb-icon-glyph {
   font-size: 36rpx;
-  color: #646B78;
+  color: #7A7369;
   line-height: 1.1;
 }
 
 .bb-icon-on {
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 .bb-icon-text {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
@@ -367,7 +367,7 @@
   flex: 1;
   height: 96rpx;
   border-radius: 16rpx;
-  background: #1A1D24;
+  background: #201E1C;
   color: #FFFFFF;
   font-size: 30rpx;
   font-weight: 600;
@@ -378,8 +378,8 @@
 }
 
 .bb-apply-done {
-  background: #F0EDE6;
-  color: #646B78;
+  background: #F6F1E8;
+  color: #7A7369;
 }
 
 /* ---------- 授权弹窗 ---------- */
@@ -411,20 +411,20 @@
 
 .auth-sub {
   font-size: 24rpx;
-  color: #646B78;
+  color: #7A7369;
   margin-top: 8rpx;
 }
 
 .auth-list {
   margin-top: 24rpx;
-  background: #F0EDE6;
+  background: #F6F1E8;
   border-radius: 16rpx;
   padding: 16rpx 24rpx;
 }
 
 .auth-item {
   font-size: 30rpx;
-  color: #4A515E;
+  color: #57524B;
   padding: 8rpx 0;
   display: flex;
   align-items: center;
@@ -432,17 +432,17 @@
 }
 
 .auth-item-off {
-  color: #646B78;
+  color: #7A7369;
 }
 
 .auth-ok {
-  color: #1D4E89;
+  color: #D4381F;
   font-size: 24rpx;
   margin-right: 16rpx;
 }
 
 .auth-no {
-  color: #A3A8B0;
+  color: #B4ADA3;
   font-size: 24rpx;
   margin-right: 16rpx;
 }

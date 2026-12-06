@@ -5,8 +5,8 @@ const NAMES = ['briefcase', 'calendar-days', 'message-circle', 'user'];
 
 function pair(name) {
   return {
-    off: icons.icon(name, '#646B78', 2),
-    on: icons.icon(name, '#1D4E89', 2.4)
+    off: icons.icon(name, '#7A7369', 2),
+    on: icons.icon(name, '#D4381F', 2.4)
   };
 }
 

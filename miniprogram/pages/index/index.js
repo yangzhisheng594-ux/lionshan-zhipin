@@ -16,11 +16,11 @@ function industryIcon(industry, color) {
 }
 
 const IC = {
-  search: icons.icon('search', '#646B78', 2),
-  filter: icons.icon('sliders-horizontal', '#1D4E89', 2),
-  chevron: icons.icon('chevron-right', '#A3A8B0', 2),
-  calendar: icons.icon('calendar-days', '#C29A3C', 2),
-  close: icons.icon('x', '#646B78', 2)
+  search: icons.icon('search', '#7A7369', 2),
+  filter: icons.icon('sliders-horizontal', '#D4381F', 2),
+  chevron: icons.icon('chevron-right', '#B4ADA3', 2),
+  calendar: icons.icon('calendar-days', '#D9A441', 2),
+  close: icons.icon('x', '#7A7369', 2)
 };
 
 const CITY_OPTS = ['不限', '湖北武汉', '河南南阳', '广东云浮', '上海', '北京'];

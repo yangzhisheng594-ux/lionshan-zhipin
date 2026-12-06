@@ -6,17 +6,20 @@
 .sc-body {
   position: relative;
   z-index: 2;
-  background: #FFFFFF;
   will-change: transform;
 }
 
+/* 操作区必须和卡片同框：卡片自带外边距，若操作区按整行铺开，会从卡片圆角缺口露出底色。
+   边距与圆角由页面通过 inset-x / inset-top / inset-bottom / radius 传入。 */
 .sc-actions {
   position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
+  right: var(--sc-x, 32rpx);
+  top: var(--sc-t, 0);
+  bottom: var(--sc-b, 16rpx);
   display: flex;
   z-index: 1;
+  border-radius: 0 var(--sc-r, 16rpx) var(--sc-r, 16rpx) 0;
+  overflow: hidden;
 }
 
 .sc-btn {
@@ -26,16 +29,16 @@
   justify-content: center;
   font-size: 24rpx;
   font-weight: 500;
-  color: #1A1D24;
-  background: #F0EDE6;
+  color: #201E1C;
+  background: #F6F1E8;
 }
 
 .sc-btn-primary {
-  background: #1D4E89;
+  background: #D4381F;
   color: #FFFFFF;
 }
 
 .sc-btn-danger {
-  background: #B93A2A;
+  background: #A81E14;
   color: #FFFFFF;
 }

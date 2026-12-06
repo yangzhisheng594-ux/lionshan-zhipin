@@ -5,7 +5,7 @@
   bottom: 0;
   display: flex;
   background: #FFFFFF;
-  border-top: 1rpx solid #E7E3DA;
+  border-top: 1rpx solid #EFE9DF;
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -17,7 +17,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #646B78;
+  color: #7A7369;
   transition: transform var(--dur-1) var(--ease-out);
 }
 
@@ -26,7 +26,7 @@
 }
 
 .tb-on {
-  color: #1A1D24;
+  color: #201E1C;
 }
 
 /* 选中指示条：品牌色 4rpx，贴在顶边 */
@@ -44,7 +44,7 @@
 }
 
 .tb-on::before {
-  background: #1D4E89;
+  background: #D4381F;
 }
 
 .tb-ico {
@@ -66,5 +66,5 @@
 
 .tb-on .tb-text {
   font-weight: 600;
-  color: #1D4E89;
+  color: #D4381F;
 }
